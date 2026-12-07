@@ -27,8 +27,9 @@
 
 ## 2. Inventario del Sitio Respaldado
 
-### Páginas HTML (5 páginas públicas + redirección `/dashboard`)
-- `/` → `index.html` (Home, System Intake bilingüe EN/ES, formulario de aplicación con firma digital)
+### Páginas HTML (6 páginas públicas + redirección `/dashboard`)
+- `/` → `index.html` (Home, System Intake bilingüe EN/ES, formulario de aplicación con firma digital y acceso directo a `/bootcamp/`)
+- `/bootcamp` → `bootcamp/index.html` (Landing bilingüe ES/EN NYFW Model Bootcamp 2027, 8–10 feb 2027 en Nueva York, conectada al CRM IDOL JOSE `g24YqnAmmiDMXcQeY18r`)
 - `/model-portfolios` → `model-portfolios/index.html` (Portafolios de modelos, paquetes y showcase)
 - `/models/valeria-cannavo` → `models/valeria-cannavo/index.html` (Caso de estudio Valeria Cannavó)
 - `/login` → `login/index.html` (Portal de acceso / login + registro)
