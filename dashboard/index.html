@@ -1,12 +1,178 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-<meta charset="utf-8"/>
-<meta http-equiv="refresh" content="0;url=/login/"/>
-<title>Redirecting | Idol Fashion: The Elite Lab</title>
-<script>window.location.replace("/login/");</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Portal Elite Lab | Dashboard — Idol Fashion</title>
+  <link rel="icon" href="/assets/logo.png" />
+  <link rel="stylesheet" href="/_next/static/chunks/11i9h-lhz45zl.css" />
+  <link rel="stylesheet" href="/bootcamp/bootcamp.css" />
+  <style>
+    .dash-hero {
+      padding-block: 2.5rem 2rem;
+    }
+    .dash-user-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #ffffff;
+    }
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      padding-bottom: 3.5rem;
+    }
+    @media (min-width: 820px) {
+      .dash-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .dash-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .dash-card--accent {
+      border-color: rgba(232, 49, 227, 0.5);
+      background: linear-gradient(160deg, rgba(232, 49, 227, 0.1), rgba(255, 255, 255, 0.03));
+    }
+    .dash-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      margin: 0.35rem 0 0.65rem;
+    }
+    .dash-card p {
+      color: var(--text-muted);
+      margin: 0;
+      font-size: 0.96rem;
+    }
+    .dash-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+  </style>
 </head>
-<body style="background:#000;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;">
-<p>Redirecting to <a href="/login/" style="color:#fff;">Elite Access Login</a>...</p>
+<body>
+  <div class="noise-layer" aria-hidden="true"></div>
+
+  <div id="dashboard-shell" hidden>
+    <header class="hud-header">
+      <div class="container hud-inner">
+        <a class="brand-link" href="/">
+          <img class="brand-logo" src="/assets/logo.png" alt="Idol Fashion: The Elite Lab" width="40" height="40" />
+          <div class="hud-meta">
+            <span class="hud-kicker" data-i18n="kicker">NODE: MIAMI_LAB_01 // SESIÓN ACTIVA</span>
+            <span class="hud-title" data-i18n="brandTitle">Idol Fashion · Portal Admin</span>
+          </div>
+        </a>
+
+        <div class="hud-actions">
+          <button id="lang-toggle" type="button" class="lang-toggle" aria-pressed="false" data-i18n="langBtn">ES / EN</button>
+          <button id="logout-btn" type="button" class="nav-pill" style="cursor:pointer;background:transparent;" data-i18n="logoutBtn">Cerrar sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="dash-hero">
+        <p class="hero-eyebrow" data-i18n="heroKicker">Acceso Verificado // Elite Lab OS</p>
+        <h1 class="hero-title" style="font-size:clamp(2rem,4.5vw,3.2rem)" data-i18n="heroTitle">Panel Operativo Elite Lab</h1>
+        <p class="hero-subtitle" style="margin-bottom:0.5rem" data-i18n="heroSub">
+          Control centralizado de campañas, registros de modelos NYFW 2027, portafolios y entrega de sesiones.
+        </p>
+        <div class="dash-user-pill">
+          <span data-i18n="userLabel">Sesión activa:</span>
+          <strong id="session-user"></strong>
+        </div>
+      </section>
+
+      <section class="dash-grid" aria-label="Operations modules">
+        <article class="dash-card dash-card--accent">
+          <div>
+            <span class="day-label" data-i18n="c1Kicker">CRM Oficial // Subcuenta g24YqnAmmiDMXcQeY18r</span>
+            <h2 data-i18n="c1Title">CRM IDOL JOSE (GoHighLevel)</h2>
+            <p data-i18n="c1Desc">
+              Consulta los contactos entrantes del Home y de /bootcamp en el pipeline «IDOL JOSE &amp; Doral Fashion Week». Etiquetas activas: rol_model_bootcamp_nyfw2027_asisto y rol_model_bootcamp_nyfw2027_info.
+            </p>
+          </div>
+          <div class="dash-actions">
+            <a class="btn btn-primary" href="https://crm.agenciaprosperia.com/v2/location/g24YqnAmmiDMXcQeY18r/dashboard" target="_blank" rel="noopener noreferrer" data-i18n="c1Btn">
+              Abrir CRM IDOL JOSE →
+            </a>
+          </div>
+        </article>
+
+        <article class="dash-card">
+          <div>
+            <span class="day-label" data-i18n="c2Kicker">Campaña Activa // 8–10 Feb 2027</span>
+            <h2 data-i18n="c2Title">NYFW Model Bootcamp 2027</h2>
+            <p data-i18n="c2Desc">
+              Landing bilingüe ES/EN con itinerario completo de 3 días en Nueva York, flyer oficial y formulario conectado al CRM con botones ASISTO e INFO.
+            </p>
+          </div>
+          <div class="dash-actions">
+            <a class="btn btn-primary" href="/bootcamp/" data-i18n="c2Btn">Ver /bootcamp →</a>
+          </div>
+        </article>
+
+        <article class="dash-card">
+          <div>
+            <span class="day-label" data-i18n="c3Kicker">Portafolios &amp; Kits // $450 USD</span>
+            <h2 data-i18n="c3Title">Model Portfolios &amp; Caso Valeria</h2>
+            <p data-i18n="c3Desc">
+              Vitrina de infraestructura digital para modelos y diseñadores, más el caso de estudio optimizado de Valeria Cannavó.
+            </p>
+          </div>
+          <div class="dash-actions">
+            <a class="btn btn-secondary" href="/model-portfolios/" data-i18n="c3Btn1">Abrir Portfolios →</a>
+            <a class="btn btn-secondary" href="/models/valeria-cannavo/" data-i18n="c3Btn2">Caso Valeria Cannavó →</a>
+          </div>
+        </article>
+
+        <article class="dash-card">
+          <div>
+            <span class="day-label" data-i18n="c4Kicker">Módulo Clientes // Download My Photos</span>
+            <h2 data-i18n="c4Title">Entrega de Fotos &amp; Sesiones</h2>
+            <p data-i18n="c4Desc">
+              Módulo listo para conectar carpetas privadas por modelo (Drive/R2/galerías) tras completar la migración de Vercel. Soporte directo vía WhatsApp +1 (786) 647-5982.
+            </p>
+          </div>
+          <div class="dash-actions">
+            <a class="btn btn-secondary" href="https://wa.me/17866475982" target="_blank" rel="noopener noreferrer" data-i18n="c4Btn">Soporte WhatsApp Lab →</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span data-i18n="footerCopy">Idol Fashion: The Elite Lab · Portal Privado</span>
+        <div class="footer-links">
+          <a href="/" data-i18n="footerHome">Inicio Público</a>
+          <a href="/bootcamp/">Bootcamp NYFW 2027</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script defer src="/dashboard/dashboard.js"></script>
+  <!-- PENDIENTE DE PERMISO: Analítica GA4, Crédito Agencia Prosper IA y Sitebot -->
 </body>
 </html>
