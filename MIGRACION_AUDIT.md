@@ -44,19 +44,15 @@
   - `videos/hero-model-portfolios.mp4` (~5.08 MB)
   - `videos/los-angeles.mp4` (~16.36 MB)
 - **Galería Valeria Cannavó (`assets/models/valeria-cannavo/`):**
-  - `hero.jpg`, `gallery-2.jpg`, `gallery-3.jpg`, `gallery-4.jpg`, `gallery-5.jpg`, `gallery-6.jpg`, `gallery-7.jpg`, `gallery-8.jpg`.
+  - Optimizada de `36.72 MB` (`.jpg`) a **`0.92 MB`** en `.webp` (`<300 KB` por imagen): `hero.webp`, `gallery-2.webp` a `gallery-8.webp`.
+- **Poster Hero:** `assets/20250913_154417.jpg` (`107.7 KB`, extraído de `videos/fashion-idol.mp4`).
 
-### Archivos que ya devolvían HTTP 404 en el origen Vercel
-Estos archivos estaban referenciados en el código compilado de Vercel pero ya devolvían `404` en el sitio original:
-- `/assets/models/valeria-cannavo/gallery-1.jpg`
-- `/assets/20250913_154417.jpg`
-- `/assets/DFW_9TH_PROMO_1304_b.mp4`
-- `/assets/DFW_9TH_PROMO_1304_c.mp4`
-- `/assets/lv_0_20251013183505.mp4`
-- `/assets/VID-20260413-WA0012.mp4`
-- `/assets/VID-20260413-WA0050.mp4`
-- `/assets/VID_20260415_193956_845.mp4`
-- `/assets/VID_20260415_194015_223.mp4`
+### Archivos que devolvían HTTP 404 en el origen Vercel (ya reparados)
+Los 9 enlaces rotos heredados de Vercel fueron corregidos en los HTML y chunks JS:
+- `/assets/models/valeria-cannavo/gallery-1.jpg` → mapeado a `/assets/models/valeria-cannavo/hero.webp`
+- `/assets/20250913_154417.jpg` → generado y optimizado (`107.7 KB`)
+- `/assets/DFW_9TH_PROMO_1304_b.mp4`, `_c.mp4`, `/assets/lv_0_20251013183505.mp4` → mapeados a `/videos/fashion-idol.mp4`, `/videos/hero-model-portfolios.mp4` y `/videos/los-angeles.mp4`
+- `/assets/VID_20260415_193956_845.mp4`, `194015_223.mp4`, `VID-20260413-WA0050.mp4`, `WA0012.mp4` → mapeados a los videos activos `/videos/hero-model-portfolios.mp4`, `/videos/fashion-idol.mp4` y `/videos/los-angeles.mp4`
 
 ---
 
@@ -75,24 +71,11 @@ El código compilado en Vercel llamaba a 4 rutas `/api/*`. Mediante `<script id=
 
 ---
 
-## 4. Pasos para Completar el Cambio (GoDaddy → Cloudflare → Coolify)
+## 4. Estado Actual de Producción (GoDaddy → Cloudflare → Coolify)
 
-### Paso A — Agregar dominio en Cloudflare
-1. En Cloudflare, haz clic en **Add a site** → `idolfashiontheelitelab.com` (plan Free).
-2. Configura los registros DNS apuntando a la IP pública de tu servidor Coolify:
-   - `A` | `@` | `<IP_SERVIDOR_COOLIFY>` | Proxy **Activado (Nube naranja)**
-   - `A` (o `CNAME`) | `www` | `<IP_SERVIDOR_COOLIFY>` (o `idolfashiontheelitelab.com`) | Proxy **Activado (Nube naranja)**
-3. En **SSL/TLS → Overview**, selecciona **Full (strict)** (o **Full** mientras Coolify emite el certificado Let's Encrypt).
-
-### Paso B — Cambiar Nameservers en GoDaddy
-1. Entra a **GoDaddy → My Domains → `idolfashiontheelitelab.com` → DNS → Nameservers**.
-2. Cambia `ns1.vercel-dns.com` / `ns2.vercel-dns.com` por los **2 Nameservers asignados por Cloudflare** (ej. `*.ns.cloudflare.com`).
-3. Guarda y espera la propagación (normalmente 5–30 minutos).
-
-### Paso C — Crear el proyecto en Coolify
-1. En Coolify: **+ Add Resource → Public Repository**.
-2. URL del repositorio: `https://github.com/ejimenezsys/idolfashiontheelitelab`
-3. Rama: `main`
-4. **Build Pack:** `Static` (o Nginx estático) · **Publish Directory:** `/`
-5. **Domains:** `https://idolfashiontheelitelab.com,https://www.idolfashiontheelitelab.com`
-6. Haz clic en **Deploy** y verifica que `https://www.idolfashiontheelitelab.com/` cargue con SSL válido desde Coolify.
+- **GoDaddy Nameservers:** `andy.ns.cloudflare.com`, `joyce.ns.cloudflare.com` (propagado).
+- **Cloudflare DNS (`8` de `200` registros):**
+  - Se eliminaron `194` registros basura de Vercel (`193` `A` `216.150.*` + `1` `CNAME` `_domainconnect.vercel-dns.com`).
+  - Se configuraron `A` `@` → `147.79.74.42` (`proxied=True`) y `A` `www` → `147.79.74.42` (`proxied=True`).
+  - Se conservaron los `3` `CAA` y los `3` registros de correo saliente Resend/SES (`send.`).
+- **Coolify (`147.79.74.42`):** Recurso estático conectado a `https://github.com/ejimenezsys/idolfashiontheelitelab` (rama `main`, Publish Directory `/`, dominios `https://idolfashiontheelitelab.com,https://www.idolfashiontheelitelab.com`).
