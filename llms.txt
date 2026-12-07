@@ -1,0 +1,22 @@
+# Idol Fashion: The Elite Lab
+
+> Advanced model, designer, and photographer technical training, development incubator, and digital portfolio infrastructure in Doral / Miami, Florida (part of the Idol Jose Group Corp ecosystem).
+
+## Overview
+- **Website:** https://www.idolfashiontheelitelab.com/
+- **Headquarters:** Doral Business Center, 4805 NW 79th Ave #3, Doral, FL 33166, United States
+- **VIP Concierge & WhatsApp Desk:** +1 786-647-5982
+
+## Public Pages & Portals
+- [Home & System Intake](https://www.idolfashiontheelitelab.com/): Main incubator portal with bilingual (EN/ES) registration protocol for models, designers, photographers, and talent.
+- [Elite Model Portfolios](https://www.idolfashiontheelitelab.com/model-portfolios): Custom domain, professional email, self-managed portal, Meta Pixel tracking, SEO indexing, and analytics infrastructure for talent.
+- [Featured Case Study — Valeria Cannavó](https://www.idolfashiontheelitelab.com/models/valeria-cannavo): Live elite model portfolio architecture showcase.
+- [Client Access / Login](https://www.idolfashiontheelitelab.com/login): Member authentication and photo delivery portal.
+- [Talent Registration](https://www.idolfashiontheelitelab.com/register): Member registration portal.
+
+## Related Holding & Partner Ecosystem
+- [Idol Jose Official](https://idoljoseofficial.com/): Haute Couture Atelier & NYFW Runway Designer.
+- [Idol Jose Group Corp](https://idoljosegroupcorp.com/): Luxury Fashion, Media, Runway & Business Holding.
+- [Doral Fashion Week](https://www.doralfashionweek.com/): Runway Showcases & Talent Applications.
+- [Doral Fashion Week Magazine](https://www.doralfwmagazine.com/): High Fashion & Luxury Editorial Platform.
+- [Doral Business City](https://doralbusinesscity.com/): Executive Business, Leadership, Fashion & AI Magazine in South Florida.
