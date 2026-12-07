@@ -63,7 +63,7 @@ El código compilado en Vercel llamaba a 4 rutas `/api/*`. Mediante `<script id=
 
 | Endpoint original | Qué hacía en Vercel | Cómo opera ahora |
 |---|---|---|
-| `POST /api/forms/submit` | Guardaba aplicaciones + firma PNG (`ELITE-LAB-2026-...`) | Redirige automáticamente a `https://agenciaprosperia.com/api/doralfashionweek/forms/submit` (activo con CORS). |
+| `POST /api/forms/submit` | Guardaba aplicaciones + firma PNG (`ELITE-LAB-2026-...`) | Redirige al endpoint aislado `https://agenciaprosperia.com/api/idoljose/forms/submit` hacia la subcuenta `g24YqnAmmiDMXcQeY18r` con etiquetas `idol-jose`, `sitio-idolfashiontheelitelab`, `form-elitelab-home-aplicacion` (o `form-elitelab-bootcamp-nyfw2027`), sin mezclar `doral-fw`. |
 | `POST /api/checkout` | Usaba Stripe **en modo prueba** (`pk_test_51TOkPM...`) | Redirige al WhatsApp Concierge (`https://wa.me/17866475982`) con el nombre y monto del paquete prellenado hasta conectar Stripe Live. |
 | `POST /api/auth/login` | Login de portal cliente (`/dashboard`) | Responde JSON limpio (`503`) indicando migración de infraestructura y contacto WhatsApp `+1 (786) 647-5982`. |
 | `POST /api/auth/register` | Registro de portal cliente | Responde JSON limpio (`503`) invitando a usar el formulario principal o WhatsApp `+1 (786) 647-5982`. |

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var CRM_ENDPOINT = "https://agenciaprosperia.com/api/doralfashionweek/forms/submit";
+  var CRM_ENDPOINT = "https://agenciaprosperia.com/api/idoljose/forms/submit";
   var WHATSAPP_PHONE = "17866475982";
 
   var I18N = {
@@ -413,7 +413,7 @@
       var cityState = (form.elements["cityState"].value || "").trim();
       var level = (form.elements["level"].value || "").trim() || "No especificado";
       var contractId = "BOOTCAMP-NYFW27-" + Math.floor(1000 + Math.random() * 9000);
-      var roleTag = intent === "ASISTO" ? "model_bootcamp_nyfw2027_asisto" : "model_bootcamp_nyfw2027_info";
+      var intentTag = intent === "ASISTO" ? "bootcamp-asisto" : "bootcamp-info";
 
       if (honeypot.trim()) {
         renderStatus(true, dict.successTitle, dict.successBody.replace("{code}", contractId), intent);
@@ -437,8 +437,12 @@
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          role: roleTag,
+          sourceSite: "idolfashiontheelitelab.com",
           sourceHost: "idolfashiontheelitelab.com",
+          formName: "elitelab_bootcamp_nyfw2027",
+          siteLabel: "Idol Fashion: The Elite Lab — NYFW Bootcamp 2027",
+          role: "model",
+          extraTags: ["sitio-idolfashiontheelitelab", "form-elitelab-bootcamp-nyfw2027", intentTag],
           contractId: contractId,
           fullName: fullName,
           email: email,

@@ -55,7 +55,19 @@
     window.fetch = function (input, init) {
       var url = typeof input === "string" ? input : (input && input.url ? input.url : "");
       if (url && (url === "/api/forms/submit" || url.endsWith("/api/forms/submit"))) {
-        return origFetch.call(this, "https://agenciaprosperia.com/api/doralfashionweek/forms/submit", init);
+        var nextInit = init ? Object.assign({}, init) : {};
+        try {
+          if (typeof nextInit.body === "string") {
+            var formPayload = JSON.parse(nextInit.body);
+            var roleSlug = String(formPayload.role || "applicant").toLowerCase().replace(/[^a-z0-9_-]+/g, "-");
+            formPayload.sourceSite = "idolfashiontheelitelab.com";
+            formPayload.formName = "elitelab_home_aplicacion";
+            formPayload.siteLabel = "Idol Fashion: The Elite Lab";
+            formPayload.extraTags = ["sitio-idolfashiontheelitelab", "form-elitelab-home-aplicacion", "rol-" + roleSlug];
+            nextInit.body = JSON.stringify(formPayload);
+          }
+        } catch (e) {}
+        return origFetch.call(this, "https://agenciaprosperia.com/api/idoljose/forms/submit", nextInit);
       }
       if (url && (url === "/api/checkout" || url.endsWith("/api/checkout"))) {
         var bodyData = {};
