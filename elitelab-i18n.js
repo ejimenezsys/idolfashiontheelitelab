@@ -188,6 +188,45 @@
   var origPlaceholderMap = typeof WeakMap !== "undefined" ? new WeakMap() : null;
   var isApplying = false;
   var pendingScan = false;
+  var hydrationReady = false;
+  var observerAttached = false;
+
+  function hasReactHydrated() {
+    var roots = [
+      document.body,
+      document.body && document.body.firstElementChild,
+      document.querySelector("main"),
+      document.querySelector("section")
+    ];
+    for (var i = 0; i < roots.length; i++) {
+      var el = roots[i];
+      if (!el) continue;
+      var keys = Object.keys(el);
+      for (var k = 0; k < keys.length; k++) {
+        if (
+          keys[k].indexOf("__reactFiber$") === 0 ||
+          keys[k].indexOf("__reactProps$") === 0 ||
+          keys[k].indexOf("__reactContainer$") === 0
+        ) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function startI18nAfterHydration() {
+    if (hydrationReady) return;
+    hydrationReady = true;
+    applyTranslations();
+    if (!observerAttached && typeof MutationObserver !== "undefined" && document.body) {
+      observerAttached = true;
+      var observer = new MutationObserver(function () {
+        if (!isApplying) scheduleApply();
+      });
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+  }
 
   function norm(str) {
     return (str || "").replace(/\s+/g, " ").trim();
@@ -287,6 +326,10 @@
   }
 
   function scheduleApply() {
+    if (!hydrationReady) {
+      updateFloatingControls(getLang());
+      return;
+    }
     if (pendingScan) return;
     pendingScan = true;
     var raf = window.requestAnimationFrame || function (cb) { return setTimeout(cb, 16); };
@@ -309,7 +352,11 @@
         try { btn.click(); } catch (e) {}
       }
     });
-    scheduleApply();
+    if (!hydrationReady) {
+      startI18nAfterHydration();
+    } else {
+      scheduleApply();
+    }
   }
 
   function mountFallbackLangPill() {
@@ -371,13 +418,33 @@
     } catch (e) {}
 
     mountFallbackLangPill();
-    applyTranslations();
 
-    if (typeof MutationObserver !== "undefined" && document.body) {
-      var observer = new MutationObserver(function () {
-        if (!isApplying) scheduleApply();
-      });
-      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    var started = false;
+    function finishHydrationWait() {
+      if (started) return;
+      started = true;
+      setTimeout(function () {
+        startI18nAfterHydration();
+      }, 100);
+    }
+
+    function beginHydrationPoll() {
+      var pollDeadline = Date.now() + 1500;
+      var pollTimer = setInterval(function () {
+        if (hasReactHydrated() || Date.now() >= pollDeadline) {
+          clearInterval(pollTimer);
+          finishHydrationWait();
+        }
+      }, 50);
+    }
+
+    // Hard fallback cap from DOMContentLoaded in case load event stalls
+    setTimeout(finishHydrationWait, 2500);
+
+    if (document.readyState === "complete") {
+      beginHydrationPoll();
+    } else {
+      window.addEventListener("load", beginHydrationPoll, { once: true });
     }
   });
 })();
