@@ -522,15 +522,23 @@
 
   if (langToggle) {
     langToggle.addEventListener("click", function () {
-      applyLanguage(currentLang === "es" ? "en" : "es");
+      var next = currentLang === "es" ? "en" : "es";
+      try { localStorage.setItem("idol_fashion_lang", next); } catch (e) {}
+      applyLanguage(next);
     });
   }
 
-  // Honor ?lang=en if passed in query string
+  // Honor ?lang=en|es if passed in query string, otherwise shared idol_fashion_lang (default "es" on /bootcamp)
   var initialLang = "es";
   try {
     var qsLang = new URLSearchParams(window.location.search).get("lang");
-    if (qsLang && qsLang.toLowerCase() === "en") initialLang = "en";
+    if (qsLang && (qsLang.toLowerCase() === "en" || qsLang.toLowerCase() === "es")) {
+      initialLang = qsLang.toLowerCase();
+      localStorage.setItem("idol_fashion_lang", initialLang);
+    } else {
+      var savedLang = localStorage.getItem("idol_fashion_lang");
+      if (savedLang === "en" || savedLang === "es") initialLang = savedLang;
+    }
   } catch (e) {}
   applyLanguage(initialLang);
 })();

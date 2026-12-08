@@ -121,9 +121,16 @@
 
   if (langToggle) {
     langToggle.addEventListener("click", function () {
-      applyLanguage(currentLang === "es" ? "en" : "es");
+      var next = currentLang === "es" ? "en" : "es";
+      try { localStorage.setItem("idol_fashion_lang", next); } catch (e) {}
+      applyLanguage(next);
     });
   }
 
-  applyLanguage("es");
+  var initialDashLang = "es";
+  try {
+    var savedDashLang = localStorage.getItem("idol_fashion_lang");
+    if (savedDashLang === "en" || savedDashLang === "es") initialDashLang = savedDashLang;
+  } catch (e) {}
+  applyLanguage(initialDashLang);
 })();
