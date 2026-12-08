@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IDOL AI Studio · Campañas Editoriales de Alta Costura con IA | The Elite Lab</title>
+  <meta name="description" content="Sube una foto de tu prenda en gancho o sobre la mesa y recibe en segundos una campaña editorial con modelo de pasarela y ficha comercial lista para Instagram y WhatsApp." />
+  <meta property="og:title" content="IDOL AI Studio · The Elite Lab" />
+  <meta property="og:description" content="De una foto simple de tu prenda a campaña editorial de alta costura + ficha comercial en segundos." />
+  <meta property="og:image" content="/studio/assets/hero-after.webp" />
+  <link rel="icon" href="/assets/logo.png" />
+  <link rel="stylesheet" href="/studio/studio.css?v=20261208" />
+  <style>
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; align-items: center; }
+    .trust-micro { font-size: 12.5px; color: var(--ivory-subtle); margin-top: 10px; }
+    .proof-bubble {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(20, 20, 24, 0.85);
+      font-size: 12.5px;
+      color: var(--ivory-muted);
+    }
+    .proof-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px var(--gold);
+      flex-shrink: 0;
+    }
+    .cap-card {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cap-card h3 {
+      margin: 4px 0 0;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+    .cap-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ivory-muted);
+    }
+    .cap-pill {
+      align-self: flex-start;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+    }
+    .founder-box {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(135deg, rgba(201, 179, 140, 0.11), rgba(14, 14, 18, 0.96));
+      padding: 40px 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (min-width: 860px) {
+      .founder-box {
+        grid-template-columns: 1.35fr 0.65fr;
+      }
+    }
+    .billing-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      background: var(--bg-card);
+      gap: 4px;
+      margin-top: 18px;
+    }
+    .billing-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ivory-muted);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .billing-btn.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #070708;
+    }
+    .cta-band {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-gold);
+      background: radial-gradient(circle at top center, rgba(201, 179, 140, 0.16), var(--bg-card));
+      padding: 52px 28px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-nav">
+    <div class="container studio-nav-inner">
+      <a href="/studio/" class="brand-lockup" aria-label="IDOL AI Studio Inicio">
+        <span class="brand-mark" aria-hidden="true">IF</span>
+        <span class="brand-text">
+          <span class="brand-title">IDOL AI STUDIO</span>
+          <span class="brand-sub">The Elite Lab · Atelier IA</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#como-funciona" data-i18n="nav_how">Cómo funciona</a>
+        <a href="#ejemplos" data-i18n="nav_examples">Ejemplos</a>
+        <a href="#estilos" data-i18n="nav_styles">Estilos</a>
+        <a href="#precios" data-i18n="nav_pricing">Precios</a>
+        <a href="/studio/demo/" data-i18n="nav_demo">Agendar demo</a>
+        <a href="/" data-i18n="nav_back">Elite Lab</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <a href="/studio/crear/?mode=login" class="btn btn-ghost btn-sm" data-i18n="nav_login">Entrar</a>
+        <a href="/studio/crear/?mode=signup" class="btn btn-primary btn-sm" data-i18n="nav_cta">Crear gratis</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="hero_eyebrow">Para casas de moda, boutiques y diseñadores</span>
+          <h1 class="display-h1" data-i18n="hero_h1">Crea campañas editoriales como una casa de alta costura.</h1>
+          <p class="lead" data-i18n="hero_lead">Sube una foto de tu prenda en gancho o sobre la mesa y recibe en segundos una sesión editorial con modelo de pasarela y su ficha comercial lista para Instagram, WhatsApp y tu tienda — sin fotógrafo ni estudio.</p>
+
+          <!-- Interactive Pending-Photo Dropzone (pre-signup capture) -->
+          <div id="heroDropzone" class="dropzone-card">
+            <input id="heroFileInput" type="file" accept="image/jpeg,image/png,image/webp" class="visually-hidden" />
+            <button type="button" id="heroDropTrigger" class="dropzone-trigger">
+              <span class="dropzone-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </span>
+              <span>
+                <strong style="display:block;font-size:14.5px;" data-i18n="drop_title">Sube una foto de tu prenda ahora — toca o arrastra aquí</strong>
+                <span style="font-size:12.5px;color:var(--ivory-muted);" data-i18n="drop_sub">JPG, PNG o WEBP · La guardamos lista para tu primera generación gratis</span>
+              </span>
+            </button>
+
+            <div id="pendingPreview" class="pending-preview">
+              <img id="pendingThumb" class="pending-thumb" alt="Vista previa de prenda cargada" src="" />
+              <div style="flex:1;min-width:0;">
+                <strong style="display:block;font-size:14px;color:var(--gold-bright);" data-i18n="pending_ready">Prenda lista para transformar en editorial</strong>
+                <ul class="check-bullets">
+                  <li data-i18n="pending_c1">Conservamos el corte, color y caída real de tu prenda</li>
+                  <li data-i18n="pending_c2">Tu foto te espera dentro del estudio al crear tu cuenta</li>
+                </ul>
+              </div>
+              <button type="button" id="clearPendingBtn" class="btn btn-ghost btn-sm" data-i18n="pending_change">Cambiar</button>
+            </div>
+          </div>
+
+          <div class="hero-ctas">
+            <a id="heroPrimaryCta" href="/studio/crear/?mode=signup" class="btn btn-primary btn-lg" data-i18n="hero_cta">Crear gratis (2 fichas completas)</a>
+            <a href="/studio/demo/" class="btn btn-ghost btn-lg" data-i18n="hero_demo">Agenda una demo 1-a-1</a>
+          </div>
+          <p class="trust-micro" data-i18n="hero_micro">Tus 2 primeras fichas completas son gratis · Sin tarjeta · Conservamos la privacidad de tus diseños.</p>
+
+          <div class="proof-bubble" aria-live="polite">
+            <span class="proof-dot" aria-hidden="true"></span>
+            <span id="rotatingQuote">“De una foto en gancho sacamos toda la campaña de colección en minutos.” — Atelier Miami</span>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <a href="/studio/crear/?mode=signup" class="showcase-card before" aria-label="Foto original de prenda en gancho">
+            <img src="/studio/assets/hero-before.webp" alt="Vestido champagne en gancho dentro del atelier antes de IA" width="720" height="900" />
+            <span class="pill-tag pill-before" data-i18n="tag_before">Tu prenda</span>
+          </a>
+          <span class="bridge-badge">IDOL AI →</span>
+          <a href="/studio/crear/?mode=signup" class="showcase-card after" aria-label="Campaña editorial generada con IDOL AI Studio">
+            <img src="/studio/assets/hero-after.webp" alt="Modelo editorial de alta costura vistiendo exactamente el mismo vestido champagne" fetchpriority="high" width="720" height="900" />
+            <span class="pill-tag pill-after" data-i18n="tag_after">Campaña IDOL</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BEFORE / AFTER GALLERY -->
+    <section id="ejemplos" class="section" style="padding-top:32px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="gal_eyebrow">Transformación en segundos</span>
+          <h2 class="display-h2" data-i18n="gal_h2">Un director creativo de pasarela en tu bolsillo</h2>
+          <p class="lead" data-i18n="gal_lead">Mira cómo una fotografía tomada con el celular en mesa, gancho o maniquí se convierte en campaña de pasarela, resort o street style sin perder los detalles reales de tu prenda.</p>
+        </div>
+
+        <div class="grid-3">
+          <a href="/studio/crear/?mode=signup&preset=nyfw_runway" class="split-card">
+            <div class="split-media">
+              <img src="/studio/assets/case1-before.webp" alt="Blazer de terciopelo negro fotografiado plano en mesa" loading="lazy" width="450" height="560" />
+              <img src="/studio/assets/case1-after.webp" alt="Modelo en pasarela NYFW vistiendo el mismo blazer de terciopelo negro" loading="lazy" width="450" height="560" />
+              <div class="split-divider" aria-hidden="true"></div>
+              <span class="pill-tag pill-before" data-i18n="pill_antes">Antes</span>
+              <span class="pill-tag pill-after" data-i18n="pill_despues">Después</span>
+            </div>
+            <div class="split-meta">
+              <div>
+                <div class="split-title">NYFW Runway</div>
+                <div class="split-sub" data-i18n="case1_sub">Mesa de atelier → Pasarela de Nueva York</div>
+              </div>
+              <span style="color:var(--gold-bright);font-size:18px;">→</span>
+            </div>
+          </a>
+
+          <a href="/studio/crear/?mode=signup&preset=miami_resort" class="split-card">
+            <div class="split-media">
+              <img src="/studio/assets/case2-before.webp" alt="Conjunto de lino marfil en gancho de boutique" loading="lazy" width="450" height="560" />
+              <img src="/studio/assets/case2-after.webp" alt="Modelo en patio de mármol Miami Resort vistiendo el conjunto de lino" loading="lazy" width="450" height="560" />
+              <div class="split-divider" aria-hidden="true"></div>
+              <span class="pill-tag pill-before" data-i18n="pill_antes">Antes</span>
+              <span class="pill-tag pill-after" data-i18n="pill_despues">Después</span>
+            </div>
+            <div class="split-meta">
+              <div>
+                <div class="split-title">Miami Resort</div>
+                <div class="split-sub" data-i18n="case2_sub">Gancho sencillo → Patio de mármol y luz dorada</div>
+              </div>
+              <span style="color:var(--gold-bright);font-size:18px;">→</span>
+            </div>
+          </a>
+
+          <a href="/studio/crear/?mode=signup&preset=street_luxury" class="split-card">
+            <div class="split-media">
+              <img src="/studio/assets/case3-before.webp" alt="Vestido esmeralda en maniquí de taller" loading="lazy" width="450" height="560" />
+              <img src="/studio/assets/case3-after.webp" alt="Modelo editorial urbana frente a arquitectura clásica con vestido esmeralda" loading="lazy" width="450" height="560" />
+              <div class="split-divider" aria-hidden="true"></div>
+              <span class="pill-tag pill-before" data-i18n="pill_antes">Antes</span>
+              <span class="pill-tag pill-after" data-i18n="pill_despues">Después</span>
+            </div>
+            <div class="split-meta">
+              <div>
+                <div class="split-title">Street Luxury</div>
+                <div class="split-sub" data-i18n="case3_sub">Maniquí de taller → Editorial urbano Manhattan</div>
+              </div>
+              <span style="color:var(--gold-bright);font-size:18px;">→</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- #como-funciona -->
+    <section id="como-funciona" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="how_eyebrow">Flujo sin fricción</span>
+          <h2 class="display-h2" data-i18n="how_h2">Así de simple</h2>
+          <p class="lead" data-i18n="how_lead">Cero prompts técnicos. Diseñado para que diseñadores, boutiques y equipos comerciales produzcan campañas listas para vender desde el celular o laptop.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              </span>
+              <span class="step-num">01</span>
+            </div>
+            <h3 data-i18n="s1_title">Sube tu prenda</h3>
+            <p data-i18n="s1_desc">Una foto desde tu celular — en gancho, maniquí o mesa — es suficiente.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h0"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></svg>
+              </span>
+              <span class="step-num">02</span>
+            </div>
+            <h3 data-i18n="s2_title">Elige qué quieres crear</h3>
+            <p data-i18n="s2_desc">Selecciona entre 9 estilos de pasarela, editorial, resort o flat lay sin escribir prompts.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </span>
+              <span class="step-num">03</span>
+            </div>
+            <h3 data-i18n="s3_title">Descarga y publica</h3>
+            <p data-i18n="s3_desc">Obtienes tu foto editorial HD más nombre, descripción, notas de estilismo y caption listo para vender.</p>
+          </article>
+        </div>
+
+        <div style="text-align:center;margin-top:34px;">
+          <a href="/studio/crear/?mode=signup" class="btn btn-primary btn-lg" data-i18n="how_cta">Probar con mi prenda ahora →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 ART DIRECTION PRESETS -->
+    <section id="estilos" class="section" style="padding-top:20px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="styles_eyebrow">9 Direcciones de Arte Curadas</span>
+          <h2 class="display-h2" data-i18n="styles_h2">Elige el escenario con un solo clic</h2>
+          <p class="lead" data-i18n="styles_lead">Toca cualquier estilo para abrir el estudio directamente con esa dirección de arte preseleccionada.</p>
+        </div>
+        <div id="presetsGrid" class="preset-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8 CAPABILITIES -->
+    <section class="section" style="padding-top:20px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="cap_eyebrow">Todo en una sola plataforma</span>
+          <h2 class="display-h2" data-i18n="cap_h2">Un equipo creativo completo dentro de The Elite Lab</h2>
+        </div>
+        <div class="grid-4">
+          <div class="cap-card"><span class="cap-pill">IA Editorial</span><h3 data-i18n="c1_t">Fotos de Moda HD</h3><p data-i18n="c1_d">Iluminación de estudio medio formato conservando tu tela real.</p></div>
+          <div class="cap-card"><span class="cap-pill">Casting IA</span><h3 data-i18n="c2_t">Modelos de Pasarela</h3><p data-i18n="c2_d">Elige modelo editorial mujer, hombre o composición sin modelo.</p></div>
+          <div class="cap-card"><span class="cap-pill">1 Crédito = Pack</span><h3 data-i18n="c3_t">Ficha Comercial Lista</h3><p data-i18n="c3_d">Título de colección, descripción persuasiva y notas de estilismo.</p></div>
+          <div class="cap-card"><span class="cap-pill">Redes Sociales</span><h3 data-i18n="c4_t">Copy para IG y WhatsApp</h3><p data-i18n="c4_d">Captions listos para copiar y publicar en español o inglés.</p></div>
+          <div class="cap-card"><span class="cap-pill">Multi-formato</span><h3 data-i18n="c5_t">4:5, 9:16 y 1:1</h3><p data-i18n="c5_d">Encuadre optimizado para feed de Instagram, Stories y tienda.</p></div>
+          <div class="cap-card"><span class="cap-pill">Privacidad</span><h3 data-i18n="c6_t">Archivo Privado</h3><p data-i18n="c6_d">Solo tu cuenta accede a las prendas cargadas y tus campañas.</p></div>
+          <div class="cap-card"><span class="cap-pill" data-i18n="soon">Próximamente · Fase 2</span><h3 data-i18n="c7_t">Animar en Video 9:16</h3><p data-i18n="c7_d">Convierte cualquier foto generada en reel vertical de pasarela.</p></div>
+          <div class="cap-card"><span class="cap-pill" data-i18n="soon">Próximamente</span><h3 data-i18n="c8_t">Estilos de Marca</h3><p data-i18n="c8_d">Guarda el ADN visual exacto de tu casa de moda para toda la temporada.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDER AUTHORITY -->
+    <section class="section" style="padding-top:16px;">
+      <div class="container">
+        <div class="founder-box">
+          <div>
+            <span class="eyebrow" data-i18n="auth_eyebrow">Dirección desde la Alta Costura</span>
+            <h2 class="display-h2" style="margin-top:16px;" data-i18n="auth_quote">“La inteligencia artificial no sustituye la visión del diseñador: devuelve tiempo y poder visual para mostrar cada colección al nivel de una pasarela internacional.”</h2>
+            <p class="lead" style="font-size:15px;" data-i18n="auth_sub">Construido dentro del ecosistema de IDOL José (Miami &amp; New York Fashion Week) y The Elite Lab para boutiques, diseñadores independientes y marcas que exigen estética editorial sin esperar semanas de producción.</p>
+          </div>
+          <div style="text-align:left;border-left:1px solid var(--border-gold);padding-left:24px;">
+            <strong style="display:block;font-family:var(--font-display);font-size:1.65rem;color:var(--gold-bright);">IDOL José · The Elite Lab</strong>
+            <span style="display:block;font-size:13.5px;color:var(--ivory-muted);margin-top:6px;">Doral · Miami · New York Fashion Week</span>
+            <a href="/studio/demo/" class="btn btn-primary" style="margin-top:18px;" data-i18n="auth_btn">Solicitar demo privada →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="precios" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow" data-i18n="pr_eyebrow">Planes Transparentes por Créditos</span>
+          <h2 class="display-h2" data-i18n="pr_h2">Empieza gratis hoy, escala cuando lanzas colección</h2>
+          <p class="lead" data-i18n="pr_lead">1 crédito = 1 fotografía editorial de alta costura + ficha comercial completa (título, descripción, estilismo, caption y hashtags).</p>
+          <div class="billing-switch" role="group" aria-label="Frecuencia de facturación">
+            <button type="button" class="billing-btn active" data-billing="monthly" data-i18n="bill_m">Mensual</button>
+            <button type="button" class="billing-btn" data-billing="annual" data-i18n="bill_a">Anual (-20%)</button>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="pricing-card">
+            <div>
+              <span class="eyebrow" data-i18n="p1_tag">Prueba Gratis</span>
+              <h3 style="font-family:var(--font-display);font-size:1.75rem;margin:14px 0 6px;">Discovery</h3>
+              <div class="price-amount">$0</div>
+              <p style="font-size:13px;color:var(--ivory-muted);margin:6px 0 18px;" data-i18n="p1_sub">2 fichas completas gratis · Sin tarjeta</p>
+              <ul class="price-list">
+                <li data-i18n="p1_f1">2 créditos de creación inmediata</li>
+                <li data-i18n="p1_f2">Acceso a los 9 estilos editoriales</li>
+                <li data-i18n="p1_f3">Ficha comercial ES / EN incluida</li>
+              </ul>
+            </div>
+            <a href="/studio/crear/?mode=signup" class="btn btn-ghost" data-i18n="p1_btn">Crear cuenta gratis</a>
+          </div>
+
+          <div class="pricing-card">
+            <div>
+              <span class="eyebrow">Starter</span>
+              <h3 style="font-family:var(--font-display);font-size:1.75rem;margin:14px 0 6px;">Boutique</h3>
+              <div class="price-amount" data-monthly="$29" data-annual="$23">$29<span style="font-size:14px;color:var(--ivory-muted);font-family:var(--font-sans);">/mes</span></div>
+              <p style="font-size:13px;color:var(--ivory-muted);margin:6px 0 18px;" data-i18n="p2_sub">75 fichas completas al mes ($0.39/ficha)</p>
+              <ul class="price-list">
+                <li data-i18n="p2_f1">75 créditos mensuales acumulables</li>
+                <li data-i18n="p2_f2">Descarga HD sin marcas de agua</li>
+                <li data-i18n="p2_f3">Prioridad en motor Gemini Editorial</li>
+              </ul>
+            </div>
+            <a href="https://wa.me/17866475982?text=Hola%2C%20quiero%20activar%20el%20plan%20Starter%20(%2429%2Fmes)%20de%20IDOL%20AI%20Studio." target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="p_activate">Activar plan →</a>
+          </div>
+
+          <div class="pricing-card featured">
+            <div>
+              <span class="eyebrow" data-i18n="p3_tag">Más popular · Growth</span>
+              <h3 style="font-family:var(--font-display);font-size:1.75rem;margin:14px 0 6px;">Runway Pro</h3>
+              <div class="price-amount" data-monthly="$69" data-annual="$55">$69<span style="font-size:14px;color:var(--ivory-muted);font-family:var(--font-sans);">/mes</span></div>
+              <p style="font-size:13px;color:var(--ivory-muted);margin:6px 0 18px;" data-i18n="p3_sub">200 fichas completas al mes ($0.34/ficha)</p>
+              <ul class="price-list">
+                <li data-i18n="p3_f1">200 créditos mensuales + historial</li>
+                <li data-i18n="p3_f2">Acompañamiento directo por WhatsApp</li>
+                <li data-i18n="p3_f3">Acceso anticipado a Video 9:16 (Fase 2)</li>
+              </ul>
+            </div>
+            <a href="https://wa.me/17866475982?text=Hola%2C%20quiero%20activar%20el%20plan%20Growth%20(%2469%2Fmes)%20de%20IDOL%20AI%20Studio." target="_blank" rel="noopener" class="btn btn-primary" data-i18n="p_activate">Activar plan →</a>
+          </div>
+
+          <div class="pricing-card">
+            <div>
+              <span class="eyebrow" data-i18n="p4_tag">Casa de Moda</span>
+              <h3 style="font-family:var(--font-display);font-size:1.75rem;margin:14px 0 6px;">Atelier VIP</h3>
+              <div class="price-amount" style="font-size:2rem;" data-i18n="p4_price">A medida</div>
+              <p style="font-size:13px;color:var(--ivory-muted);margin:6px 0 18px;" data-i18n="p4_sub">Catálogos completos, pasarelas y estudio dedicado</p>
+              <ul class="price-list">
+                <li data-i18n="p4_f1">Presets privados de tu colección</li>
+                <li data-i18n="p4_f2">Entrenamiento 1-a-1 con tu equipo</li>
+                <li data-i18n="p4_f3">Integración con pasarelas y prensa</li>
+              </ul>
+            </div>
+            <a href="/studio/demo/" class="btn btn-ghost" data-i18n="p4_btn">Solicitar cotización →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="display-h2" data-i18n="faq_h2">Preguntas frecuentes</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="q1">¿La IA inventa otra ropa o respeta mi prenda real?</summary>
+            <p data-i18n="a1">Nuestro motor analiza la fotografía original de tu prenda (corte, escote, tela, estampado y tono) y la viste en la escena editorial conservando la identidad real del diseño.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q2">¿Qué incluye exactamente cada crédito?</summary>
+            <p data-i18n="a2">Cada crédito genera 1 fotografía editorial HD en tu formato preferido (4:5, 9:16 o 1:1) más una ficha comercial completa: título de producto, descripción persuasiva, notas de estilismo, caption para Instagram/WhatsApp y hashtags.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q3">¿Necesito saber escribir prompts o usar herramientas complicadas?</summary>
+            <p data-i18n="a3">No. Solo subes la foto de tu prenda, tocas uno de los 9 estilos curados (NYFW Runway, Doral Editorial, Miami Resort, etc.) y en segundos descargas el resultado desde tu celular o computadora.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="q4">¿Puedo agendar una demostración en vivo antes de elegir un plan?</summary>
+            <p data-i18n="a4">Sí. Puedes probar gratis ahora mismo con 2 créditos o agendar una demo personalizada de 30 minutos en /studio/demo/ con prendas reales de tu boutique.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="cta-band">
+          <span class="eyebrow" data-i18n="bot_eyebrow">Empieza tu prueba gratis hoy</span>
+          <h2 class="display-h2" style="max-width:18ch;margin:16px auto 12px;" data-i18n="bot_h2">Transforma tu primera prenda en campaña editorial ahora</h2>
+          <p class="lead" style="margin:0 auto 26px;" data-i18n="bot_lead">Crea tu cuenta gratuita en 20 segundos y recibe 2 fichas completas listas para publicar.</p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:14px;">
+            <a href="/studio/crear/?mode=signup" class="btn btn-primary btn-lg" data-i18n="hero_cta">Crear gratis (2 fichas completas)</a>
+            <a href="/studio/demo/" class="btn btn-ghost btn-lg" data-i18n="hero_demo">Agenda una demo 1-a-1</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="container footer-row">
+      <div>© 2026 IDOL Fashion: The Elite Lab · Doral, Florida &amp; New York · WhatsApp +1 (786) 647-5982</div>
+      <div class="footer-links">
+        <a href="/">The Elite Lab</a>
+        <a href="/bootcamp/">Bootcamp NYFW</a>
+        <a href="/model-portfolios/">Portafolios</a>
+        <a href="/studio/crear/">Entrar al Estudio</a>
+        <a href="/studio/demo/">Demo 1-a-1</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    const PRESETS = [
+      { id: "nyfw_runway", es: "NYFW Runway", en: "NYFW Runway", tag_es: "Alta Costura", tag_en: "Haute Couture", desc_es: "Pasarela minimalista con iluminación dramática de Nueva York.", desc_en: "Minimalist New York catwalk with dramatic spotlighting." },
+      { id: "doral_editorial", es: "Doral Editorial", en: "Doral Editorial", tag_es: "Portada", tag_en: "Cover Story", desc_es: "Estudio arquitectónico cálido en luz dorada tipo editorial.", desc_en: "Warm architectural studio in golden editorial lighting." },
+      { id: "atelier_couture", es: "Atelier Couture", en: "Atelier Couture", tag_es: "Atelier", tag_en: "Atelier", desc_es: "Sesión íntima en taller europeo con luz lateral suave.", desc_en: "Intimate European atelier session with soft sidelight." },
+      { id: "studio_minimal", es: "Estudio Minimal", en: "Minimal Studio", tag_es: "E-Commerce", tag_en: "E-Commerce", desc_es: "Ciclorama marfil limpio de alto lujo para catálogo.", desc_en: "Clean luxury ivory cyclorama built for e-commerce." },
+      { id: "marble_luxury", es: "Mármol Lujo", en: "Marble Luxury", tag_es: "Campaña VIP", tag_en: "VIP Campaign", desc_es: "Salón en mármol travertino y acentos champaña.", desc_en: "Travertine marble salon with warm champagne accents." },
+      { id: "miami_resort", es: "Miami Resort", en: "Miami Resort", tag_es: "Resort", tag_en: "Resort", desc_es: "Patio soleado de lujo mediterráneo y luz cálida.", desc_en: "Sunlit Mediterranean villa courtyard in golden light." },
+      { id: "casual_model", es: "Modelo Casual", en: "Casual Lookbook", tag_es: "Instagram", tag_en: "Instagram", desc_es: "Lookbook cercano y natural ideal para venta por WhatsApp.", desc_en: "Effortless natural lookbook tailored for IG & WhatsApp." },
+      { id: "flat_lay", es: "Flat Lay Boutique", en: "Boutique Flat Lay", tag_es: "Sin Modelo", tag_en: "No Model", desc_es: "Composición cenital sobre lino y travertino sin modelo.", desc_en: "Overhead still-life composition on linen & stone." },
+      { id: "street_luxury", es: "Street Luxury", en: "Street Luxury", tag_es: "Urbano", tag_en: "Urban", desc_es: "Editorial frente a arquitectura clásica de Manhattan.", desc_en: "Street-style campaign outside classic Manhattan architecture." }
+    ];
+
+    const I18N = {
+      es: {
+        nav_how: "Cómo funciona", nav_examples: "Ejemplos", nav_styles: "Estilos", nav_pricing: "Precios", nav_demo: "Agendar demo", nav_back: "Elite Lab", nav_login: "Entrar", nav_cta: "Crear gratis",
+        hero_eyebrow: "Para casas de moda, boutiques y diseñadores",
+        hero_h1: "Crea campañas editoriales como una casa de alta costura.",
+        hero_lead: "Sube una foto de tu prenda en gancho o sobre la mesa y recibe en segundos una sesión editorial con modelo de pasarela y su ficha comercial lista para Instagram, WhatsApp y tu tienda — sin fotógrafo ni estudio.",
+        drop_title: "Sube una foto de tu prenda ahora — toca o arrastra aquí",
+        drop_sub: "JPG, PNG o WEBP · La guardamos lista para tu primera generación gratis",
+        pending_ready: "Prenda lista para transformar en editorial",
+        pending_c1: "Conservamos el corte, color y caída real de tu prenda",
+        pending_c2: "Tu foto te espera dentro del estudio al crear tu cuenta",
+        pending_change: "Cambiar",
+        hero_cta: "Crear gratis (2 fichas completas)",
+        hero_cta_pending: "Generar mi primera campaña gratis →",
+        hero_demo: "Agenda una demo 1-a-1",
+        hero_micro: "Tus 2 primeras fichas completas son gratis · Sin tarjeta · Conservamos la privacidad de tus diseños.",
+        tag_before: "Tu prenda", tag_after: "Campaña IDOL",
+        gal_eyebrow: "Transformación en segundos",
+        gal_h2: "Un director creativo de pasarela en tu bolsillo",
+        gal_lead: "Mira cómo una fotografía tomada con el celular en mesa, gancho o maniquí se convierte en campaña de pasarela, resort o street style sin perder los detalles reales de tu prenda.",
+        pill_antes: "Antes", pill_despues: "Después",
+        case1_sub: "Mesa de atelier → Pasarela de Nueva York",
+        case2_sub: "Gancho sencillo → Patio de mármol y luz dorada",
+        case3_sub: "Maniquí de taller → Editorial urbano Manhattan",
+        how_eyebrow: "Flujo sin fricción", how_h2: "Así de simple",
+        how_lead: "Cero prompts técnicos. Diseñado para que diseñadores, boutiques y equipos comerciales produzcan campañas listas para vender desde el celular o laptop.",
+        s1_title: "Sube tu prenda", s1_desc: "Una foto desde tu celular — en gancho, maniquí o mesa — es suficiente.",
+        s2_title: "Elige qué quieres crear", s2_desc: "Selecciona entre 9 estilos de pasarela, editorial, resort o flat lay sin escribir prompts.",
+        s3_title: "Descarga y publica", s3_desc: "Obtienes tu foto editorial HD más nombre, descripción, notas de estilismo y caption listo para vender.",
+        how_cta: "Probar con mi prenda ahora →",
+        styles_eyebrow: "9 Direcciones de Arte Curadas", styles_h2: "Elige el escenario con un solo clic",
+        styles_lead: "Toca cualquier estilo para abrir el estudio directamente con esa dirección de arte preseleccionada.",
+        cap_eyebrow: "Todo en una sola plataforma", cap_h2: "Un equipo creativo completo dentro de The Elite Lab",
+        c1_t: "Fotos de Moda HD", c1_d: "Iluminación de estudio medio formato conservando tu tela real.",
+        c2_t: "Modelos de Pasarela", c2_d: "Elige modelo editorial mujer, hombre o composición sin modelo.",
+        c3_t: "Ficha Comercial Lista", c3_d: "Título de colección, descripción persuasiva y notas de estilismo.",
+        c4_t: "Copy para IG y WhatsApp", c4_d: "Captions listos para copiar y publicar en español o inglés.",
+        c5_t: "4:5, 9:16 y 1:1", c5_d: "Encuadre optimizado para feed de Instagram, Stories y tienda.",
+        c6_t: "Archivo Privado", c6_d: "Solo tu cuenta accede a las prendas cargadas y tus campañas.",
+        c7_t: "Animar en Video 9:16", c7_d: "Convierte cualquier foto generada en reel vertical de pasarela.",
+        c8_t: "Estilos de Marca", c8_d: "Guarda el ADN visual exacto de tu casa de moda para toda la temporada.",
+        soon: "Próximamente",
+        auth_eyebrow: "Dirección desde la Alta Costura",
+        auth_quote: "“La inteligencia artificial no sustituye la visión del diseñador: devuelve tiempo y poder visual para mostrar cada colección al nivel de una pasarela internacional.”",
+        auth_sub: "Construido dentro del ecosistema de IDOL José (Miami & New York Fashion Week) y The Elite Lab para boutiques, diseñadores independientes y marcas que exigen estética editorial sin esperar semanas de producción.",
+        auth_btn: "Solicitar demo privada →",
+        pr_eyebrow: "Planes Transparentes por Créditos", pr_h2: "Empieza gratis hoy, escala cuando lanzas colección",
+        pr_lead: "1 crédito = 1 fotografía editorial de alta costura + ficha comercial completa (título, descripción, estilismo, caption y hashtags).",
+        bill_m: "Mensual", bill_a: "Anual (-20%)",
+        p1_tag: "Prueba Gratis", p1_sub: "2 fichas completas gratis · Sin tarjeta", p1_f1: "2 créditos de creación inmediata", p1_f2: "Acceso a los 9 estilos editoriales", p1_f3: "Ficha comercial ES / EN incluida", p1_btn: "Crear cuenta gratis",
+        p2_sub: "75 fichas completas al mes ($0.39/ficha)", p2_f1: "75 créditos mensuales acumulables", p2_f2: "Descarga HD sin marcas de agua", p2_f3: "Prioridad en motor Gemini Editorial",
+        p3_tag: "Más popular · Growth", p3_sub: "200 fichas completas al mes ($0.34/ficha)", p3_f1: "200 créditos mensuales + historial", p3_f2: "Acompañamiento directo por WhatsApp", p3_f3: "Acceso anticipado a Video 9:16 (Fase 2)",
+        p4_tag: "Casa de Moda", p4_price: "A medida", p4_sub: "Catálogos completos, pasarelas y estudio dedicado", p4_f1: "Presets privados de tu colección", p4_f2: "Entrenamiento 1-a-1 con tu equipo", p4_f3: "Integración con pasarelas y prensa", p4_btn: "Solicitar cotización →",
+        p_activate: "Activar plan →",
+        faq_h2: "Preguntas frecuentes",
+        q1: "¿La IA inventa otra ropa o respeta mi prenda real?", a1: "Nuestro motor analiza la fotografía original de tu prenda (corte, escote, tela, estampado y tono) y la viste en la escena editorial conservando la identidad real del diseño.",
+        q2: "¿Qué incluye exactamente cada crédito?", a2: "Cada crédito genera 1 fotografía editorial HD en tu formato preferido (4:5, 9:16 o 1:1) más una ficha comercial completa: título de producto, descripción persuasiva, notas de estilismo, caption para Instagram/WhatsApp y hashtags.",
+        q3: "¿Necesito saber escribir prompts o usar herramientas complicadas?", a3: "No. Solo subes la foto de tu prenda, tocas uno de los 9 estilos curados (NYFW Runway, Doral Editorial, Miami Resort, etc.) y en segundos descargas el resultado desde tu celular o computadora.",
+        q4: "¿Puedo agendar una demostración en vivo antes de elegir un plan?", a4: "Sí. Puedes probar gratis ahora mismo con 2 créditos o agendar una demo personalizada de 30 minutos en /studio/demo/ con prendas reales de tu boutique.",
+        bot_eyebrow: "Empieza tu prueba gratis hoy", bot_h2: "Transforma tu primera prenda en campaña editorial ahora", bot_lead: "Crea tu cuenta gratuita en 20 segundos y recibe 2 fichas completas listas para publicar."
+      },
+      en: {
+        nav_how: "How it works", nav_examples: "Examples", nav_styles: "Styles", nav_pricing: "Pricing", nav_demo: "Book demo", nav_back: "Elite Lab", nav_login: "Sign in", nav_cta: "Start free",
+        hero_eyebrow: "For fashion houses, boutiques & designers",
+        hero_h1: "Create editorial campaigns like a haute couture house.",
+        hero_lead: "Upload one hanger or flat-table garment photo and receive a runway model editorial shoot plus complete product copy ready for Instagram, WhatsApp, and your store — zero photographer or studio needed.",
+        drop_title: "Upload your garment photo now — tap or drop here",
+        drop_sub: "JPG, PNG, or WEBP · Held ready for your first free generation",
+        pending_ready: "Garment staged for editorial transformation",
+        pending_c1: "Preserves real cut, color tone, and fabric drape",
+        pending_c2: "Waiting inside your studio right after signup",
+        pending_change: "Change",
+        hero_cta: "Start free (2 full campaigns)",
+        hero_cta_pending: "Generate my first campaign free →",
+        hero_demo: "Book a 1-on-1 demo",
+        hero_micro: "Your first 2 complete campaigns are free · No credit card · Private design archive.",
+        tag_before: "Your garment", tag_after: "IDOL Campaign",
+        gal_eyebrow: "Transformation in seconds",
+        gal_h2: "A runway creative director in your pocket",
+        gal_lead: "See how a smartphone photo on a table, hanger, or dress form transforms into NYFW runway, Miami resort, or Manhattan street style while staying faithful to your garment.",
+        pill_antes: "Before", pill_despues: "After",
+        case1_sub: "Atelier table → New York Runway",
+        case2_sub: "Simple hanger → Golden marble courtyard",
+        case3_sub: "Atelier mannequin → Manhattan Street Luxury",
+        how_eyebrow: "Zero-friction workflow", how_h2: "How it works",
+        how_lead: "Zero prompt engineering. Built so designers, boutiques, and fashion teams produce sell-ready campaigns from mobile or laptop.",
+        s1_title: "Upload your garment", s1_desc: "A single phone snap — on a hanger, mannequin, or table — is enough.",
+        s2_title: "Choose your art direction", s2_desc: "Pick from 9 runway, editorial, resort, or boutique flat-lay presets without writing prompts.",
+        s3_title: "Download & publish", s3_desc: "Get your HD editorial portrait plus product title, description, styling notes, and social caption.",
+        how_cta: "Try with my garment now →",
+        styles_eyebrow: "9 Curated Art Directions", styles_h2: "Pick the exact stage in one click",
+        styles_lead: "Click any aesthetic to open the studio pre-loaded with that direction.",
+        cap_eyebrow: "All inside one platform", cap_h2: "A complete creative team inside The Elite Lab",
+        c1_t: "HD Editorial Photos", c1_d: "Medium-format lighting preserving real textile detail.",
+        c2_t: "Runway Casting", c2_d: "Choose female model, male model, or pure flat-lay.",
+        c3_t: "Complete Product Sheet", c3_d: "Collection name, luxury copy, and styling pairing notes.",
+        c4_t: "IG & WhatsApp Copy", c4_d: "Ready-to-paste social captions in English or Spanish.",
+        c5_t: "4:5, 9:16 & 1:1", c5_d: "Sized for Instagram feed, Stories/Reels, and e-commerce.",
+        c6_t: "Private Vault", c6_d: "Only your account can access uploaded garments and results.",
+        c7_t: "Animate 9:16 Video", c7_d: "Turn any generated campaign photo into a vertical runway reel.",
+        c8_t: "Brand DNA Styles", c8_d: "Save signature aesthetics across your seasonal collections.",
+        soon: "Coming soon",
+        auth_eyebrow: "Built from Haute Couture",
+        auth_quote: "“AI never replaces the designer's vision — it gives back time and editorial power to present every collection at an international runway standard.”",
+        auth_sub: "Built within the IDOL José (Miami & New York Fashion Week) and The Elite Lab ecosystem for boutiques, independent designers, and luxury labels.",
+        auth_btn: "Book a private demo →",
+        pr_eyebrow: "Transparent Credit Plans", pr_h2: "Start free today, scale with every drop",
+        pr_lead: "1 credit = 1 HD editorial fashion photo + full commercial sheet (title, description, styling notes, caption & hashtags).",
+        bill_m: "Monthly", bill_a: "Annual (-20%)",
+        p1_tag: "Free Trial", p1_sub: "2 complete campaigns free · No card", p1_f1: "2 instant creation credits", p1_f2: "Access to all 9 art directions", p1_f3: "Bilingual ES / EN commercial copy", p1_btn: "Create free account",
+        p2_sub: "75 full campaigns / month ($0.39/ea)", p2_f1: "75 monthly rollover credits", p2_f2: "Watermark-free HD downloads", p2_f3: "Priority Gemini Editorial engine",
+        p3_tag: "Most Popular · Growth", p3_sub: "200 full campaigns / month ($0.34/ea)", p3_f1: "200 monthly credits + archive", p3_f2: "Direct WhatsApp concierge support", p3_f3: "Early access to 9:16 Video (Phase 2)",
+        p4_tag: "Fashion House", p4_price: "Custom", p4_sub: "Full lookbooks, runway launches & bespoke studio", p4_f1: "Private seasonal collection presets", p4_f2: "1-on-1 team onboarding", p4_f3: "Runway & press ecosystem sync", p4_btn: "Request custom quote →",
+        p_activate: "Activate plan →",
+        faq_h2: "Frequently asked questions",
+        q1: "Does AI invent a different garment or preserve mine?", a1: "Our engine reads your uploaded garment photograph (cut, neckline, fabric sheen, print, and color) and dresses the editorial scene while preserving your real piece.",
+        q2: "What does one credit include?", a2: "One credit generates 1 HD editorial image in your chosen aspect ratio (4:5, 9:16, or 1:1) plus a complete product sheet: title, description, styling notes, Instagram/WhatsApp caption, and hashtags.",
+        q3: "Do I need prompt engineering skills?", a3: "Not at all. Upload one garment photo, pick any of the 9 curated presets, and download your campaign in seconds on phone or desktop.",
+        q4: "Can I book a live demo before picking a plan?", a4: "Yes. Start free with 2 credits immediately or book a 30-minute walkthrough at /studio/demo/ using real pieces from your boutique.",
+        bot_eyebrow: "Start your free trial today", bot_h2: "Transform your first garment into an editorial campaign", bot_lead: "Create a free account in 20 seconds and receive 2 complete campaigns ready to publish."
+      }
+    };
+
+    const QUOTES = {
+      es: [
+        "“De una foto en gancho sacamos toda la campaña de colección en minutos.” — Atelier Miami",
+        "“Las fichas comerciales ya salen listas para responder en WhatsApp y vender más rápido.” — Doral Boutique",
+        "“Ahorramos días enteros de producción sin perder la textura real de las telas.” — Studio Caracas / NY"
+      ],
+      en: [
+        "“From one hanger photo we produced an entire seasonal drop in minutes.” — Atelier Miami",
+        "“Commercial captions are ready to paste straight into WhatsApp & Instagram.” — Doral Boutique",
+        "“Saved days of studio logistics while keeping fabric drape completely faithful.” — Studio NY"
+      ]
+    };
+
+    let lang = localStorage.getItem("idol_studio_lang") === "en" ? "en" : "es";
+    let quoteIdx = 0;
+
+    function renderPresets() {
+      const grid = document.getElementById("presetsGrid");
+      grid.innerHTML = PRESETS.map((p) => `
+        <a class="preset-card" href="/studio/crear/?mode=signup&preset=${encodeURIComponent(p.id)}">
+          <span class="preset-badge">${lang === "en" ? p.tag_en : p.tag_es}</span>
+          <h3>${lang === "en" ? p.en : p.es}</h3>
+          <p>${lang === "en" ? p.desc_en : p.desc_es}</p>
+        </a>
+      `).join("");
+    }
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      const dict = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+      renderPresets();
+      refreshPendingState();
+      document.getElementById("rotatingQuote").textContent = QUOTES[lang][quoteIdx % QUOTES[lang].length];
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        lang = btn.dataset.lang;
+        localStorage.setItem("idol_studio_lang", lang);
+        applyLang();
+      });
+    });
+
+    setInterval(() => {
+      quoteIdx = (quoteIdx + 1) % QUOTES[lang].length;
+      const qEl = document.getElementById("rotatingQuote");
+      if (qEl) qEl.textContent = QUOTES[lang][quoteIdx];
+    }, 4500);
+
+    // Billing toggle
+    document.querySelectorAll(".billing-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.billing;
+        document.querySelectorAll(".billing-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll("[data-monthly]").forEach((el) => {
+          const val = mode === "annual" ? el.dataset.annual : el.dataset.monthly;
+          const unit = lang === "en" ? "/mo" : "/mes";
+          el.innerHTML = `${val}<span style="font-size:14px;color:var(--ivory-muted);font-family:var(--font-sans);">${unit}</span>`;
+        });
+      });
+    });
+
+    // Pending-photo client-side compression & localStorage staging (matches tryivar UX without running unauth AI)
+    const fileInput = document.getElementById("heroFileInput");
+    const dropzone = document.getElementById("heroDropzone");
+    const trigger = document.getElementById("heroDropTrigger");
+    const previewBox = document.getElementById("pendingPreview");
+    const thumbImg = document.getElementById("pendingThumb");
+    const clearBtn = document.getElementById("clearPendingBtn");
+    const primaryCta = document.getElementById("heroPrimaryCta");
+
+    function refreshPendingState() {
+      const saved = localStorage.getItem("idol_studio_pending_photo");
+      if (saved && saved.startsWith("data:image/")) {
+        thumbImg.src = saved;
+        trigger.style.display = "none";
+        previewBox.classList.add("visible");
+        primaryCta.href = "/studio/crear/?mode=signup&pending=1";
+        primaryCta.textContent = I18N[lang].hero_cta_pending;
+      } else {
+        trigger.style.display = "flex";
+        previewBox.classList.remove("visible");
+        primaryCta.href = "/studio/crear/?mode=signup";
+        primaryCta.textContent = I18N[lang].hero_cta;
+      }
+    }
+
+    function compressAndStore(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 1100;
+          let w = img.naturalWidth, h = img.naturalHeight;
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+          try {
+            localStorage.setItem("idol_studio_pending_photo", dataUrl);
+          } catch (e) {}
+          refreshPendingState();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    trigger.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) compressAndStore(e.target.files[0]);
+    });
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) compressAndStore(e.dataTransfer.files[0]);
+    });
+    clearBtn.addEventListener("click", () => {
+      localStorage.removeItem("idol_studio_pending_photo");
+      fileInput.value = "";
+      refreshPendingState();
+    });
+
+    applyLang();
+  })();
+  </script>
+</body>
+</html>

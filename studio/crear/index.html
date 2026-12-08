@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crear Campaña · IDOL AI Studio | The Elite Lab</title>
+  <link rel="icon" href="/assets/logo.png" />
+  <link rel="stylesheet" href="/studio/studio.css?v=20261208" />
+  <style>
+    .auth-wrap { max-width: 480px; margin: 48px auto; }
+    .panel-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: #0b0b0e;
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--ivory-muted);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #070708;
+    }
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      margin-top: 26px;
+    }
+    @media (min-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        align-items: start;
+      }
+    }
+    .preset-picker {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .preset-opt {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0b0b0e;
+      color: var(--ivory);
+      padding: 12px;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+    .preset-opt strong { display: block; font-size: 13px; margin-bottom: 3px; }
+    .preset-opt span { display: block; font-size: 11px; color: var(--ivory-subtle); }
+    .preset-opt.active {
+      border-color: var(--gold);
+      background: rgba(201, 179, 140, 0.14);
+      box-shadow: 0 0 0 1px rgba(201, 179, 140, 0.35);
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-opt {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #0b0b0e;
+      color: var(--ivory-muted);
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .chip-opt.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+    }
+    .upload-box {
+      border: 1.5px dashed var(--border-gold);
+      border-radius: var(--radius-md);
+      background: #0b0b0e;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .upload-box img {
+      max-height: 260px;
+      margin: 0 auto 10px;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+    .stage-img-wrap {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #09090b;
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+    }
+    .stage-img-wrap img {
+      width: 100%;
+      max-height: 540px;
+      object-fit: contain;
+    }
+    .shimmer-loader {
+      width: 100%;
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--gold-bright);
+    }
+    .sheet-field {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #0b0b0e;
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .hist-card {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .hist-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+    .hist-card-body { padding: 12px 14px; }
+    .alert-box {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .alert-box.error { display: block; background: var(--danger-bg); border: 1px solid var(--danger); color: #fecaca; }
+    .alert-box.info { display: block; background: var(--gold-soft); border: 1px solid var(--border-gold); color: var(--gold-bright); }
+    .credit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-nav">
+    <div class="container studio-nav-inner">
+      <a href="/studio/" class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">IF</span>
+        <span class="brand-text">
+          <span class="brand-title">IDOL AI STUDIO</span>
+          <span class="brand-sub">The Elite Lab</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <span id="userCreditPill" class="credit-badge" style="display:none;"></span>
+        <button id="logoutBtn" type="button" class="btn btn-ghost btn-sm" style="display:none;" data-i18n="logout">Salir</button>
+        <a href="/studio/" class="btn btn-ghost btn-sm" data-i18n="back_home">Inicio Studio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-bottom:64px;">
+    <!-- AUTH SECTION -->
+    <section id="authSection" class="auth-wrap" style="display:none;">
+      <div class="panel-card">
+        <div id="pendingNotice" class="alert-box info"></div>
+        <div class="tab-row" role="tablist">
+          <button type="button" id="tabSignup" class="tab-btn active" role="tab" data-i18n="tab_signup">Crear cuenta gratis</button>
+          <button type="button" id="tabLogin" class="tab-btn" role="tab" data-i18n="tab_login">Iniciar sesión</button>
+        </div>
+        <div id="authError" class="alert-box" role="alert"></div>
+
+        <form id="authForm" novalidate style="display:grid;gap:14px;">
+          <div id="signupExtras" style="display:grid;gap:14px;">
+            <div class="field">
+              <label for="fullName" data-i18n="lbl_name">Nombre completo</label>
+              <input class="input" id="fullName" name="full_name" autocomplete="name" placeholder="María Fernanda López" />
+            </div>
+            <div class="field">
+              <label for="brandName" data-i18n="lbl_brand">Boutique o marca (opcional)</label>
+              <input class="input" id="brandName" name="brand_name" autocomplete="organization" placeholder="Atelier Doral" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="emailInput" data-i18n="lbl_email">Correo electrónico</label>
+            <span id="emailHint" class="hint" data-i18n="email_hint">Formato: nombre@tumarca.com</span>
+            <input class="input" id="emailInput" name="email" type="email" required autocomplete="email" aria-describedby="emailHint" data-error="emailError" placeholder="tu@tumarca.com" />
+            <div id="emailError" class="error-msg" data-i18n="email_err">Ingresa un correo electrónico válido.</div>
+          </div>
+
+          <div class="field">
+            <label for="passInput" data-i18n="lbl_pass">Contraseña (mínimo 6 caracteres)</label>
+            <input class="input" id="passInput" name="password" type="password" required minlength="6" autocomplete="current-password" data-error="passError" placeholder="••••••••" />
+            <div id="passError" class="error-msg" data-i18n="pass_err">La contraseña debe tener al menos 6 caracteres.</div>
+          </div>
+
+          <button id="authSubmitBtn" type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:6px;" data-i18n="btn_signup">Crear cuenta gratis (2 créditos)</button>
+        </form>
+        <p class="trust-micro" style="text-align:center;margin-top:14px;" data-i18n="auth_trust">Tus 2 primeras fichas completas son gratis · Sin tarjeta requerida.</p>
+      </div>
+    </section>
+
+    <!-- STUDIO WORKSPACE -->
+    <section id="studioSection" style="display:none;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;padding-top:28px;">
+        <div>
+          <span class="eyebrow" data-i18n="ws_eyebrow">Estudio Creativo · Powered by Gemini</span>
+          <h1 class="display-h2" style="margin-bottom:4px;" data-i18n="ws_h1">Genera tu campaña editorial</h1>
+          <p class="lead" style="font-size:14.5px;" data-i18n="ws_sub">Sube tu prenda, elige 1 de los 9 estilos y recibe foto HD + ficha comercial en segundos.</p>
+        </div>
+        <a href="https://wa.me/17866475982?text=Hola%2C%20necesito%20m%C3%A1s%20cr%C3%A9ditos%20en%20IDOL%20AI%20Studio." target="_blank" rel="noopener" class="btn btn-ghost btn-sm" data-i18n="buy_more">+ Solicitar créditos por WhatsApp</a>
+      </div>
+
+      <div id="studioAlert" class="alert-box" style="margin-top:16px;" role="alert"></div>
+
+      <div class="workspace-grid">
+        <!-- LEFT CONTROLS -->
+        <div class="panel-card" style="display:grid;gap:20px;">
+          <div>
+            <strong style="display:block;font-size:13.5px;margin-bottom:8px;color:var(--gold-bright);" data-i18n="step1_lbl">1. Sube la foto de tu prenda</strong>
+            <input id="garmentInput" type="file" accept="image/jpeg,image/png,image/webp" class="visually-hidden" />
+            <div id="uploadBox" class="upload-box" tabindex="0" role="button" aria-label="Subir foto de prenda">
+              <img id="garmentPreview" src="" alt="Prenda seleccionada" style="display:none;" />
+              <div id="uploadPrompt">
+                <strong style="display:block;font-size:14px;" data-i18n="up_tap">Toca aquí o arrastra la foto de tu prenda</strong>
+                <span style="font-size:12px;color:var(--ivory-subtle);" data-i18n="up_sub">Foto en gancho, maniquí o mesa · JPG, PNG, WEBP</span>
+              </div>
+              <button id="changePhotoBtn" type="button" class="btn btn-ghost btn-sm" style="display:none;margin:0 auto;" data-i18n="up_change">Cambiar foto</button>
+            </div>
+          </div>
+
+          <div>
+            <strong style="display:block;font-size:13.5px;margin-bottom:8px;color:var(--gold-bright);" data-i18n="step2_lbl">2. Elige dirección de arte (sin prompts)</strong>
+            <div id="presetPicker" class="preset-picker"></div>
+          </div>
+
+          <div style="display:grid;gap:14px;">
+            <div>
+              <strong style="display:block;font-size:12.5px;margin-bottom:7px;color:var(--ivory-muted);" data-i18n="lbl_ratio">Formato de salida</strong>
+              <div class="pill-row" id="ratioPills">
+                <button type="button" class="chip-opt active" data-val="4:5">4:5 Instagram</button>
+                <button type="button" class="chip-opt" data-val="9:16">9:16 Reels / Story</button>
+                <button type="button" class="chip-opt" data-val="1:1">1:1 Catálogo</button>
+              </div>
+            </div>
+
+            <div>
+              <strong style="display:block;font-size:12.5px;margin-bottom:7px;color:var(--ivory-muted);" data-i18n="lbl_model">Casting / Sujeto</strong>
+              <div class="pill-row" id="modelPills">
+                <button type="button" class="chip-opt active" data-val="editorial_woman" data-i18n="m_woman">Modelo Mujer</button>
+                <button type="button" class="chip-opt" data-val="editorial_man" data-i18n="m_man">Modelo Hombre</button>
+                <button type="button" class="chip-opt" data-val="product_only" data-i18n="m_prod">Solo Prenda</button>
+              </div>
+            </div>
+
+            <div>
+              <strong style="display:block;font-size:12.5px;margin-bottom:7px;color:var(--ivory-muted);" data-i18n="lbl_copy_lang">Idioma de la ficha comercial</strong>
+              <div class="pill-row" id="copyLangPills">
+                <button type="button" class="chip-opt active" data-val="es">Español</button>
+                <button type="button" class="chip-opt" data-val="en">English</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="generateBtn" type="button" class="btn btn-primary btn-lg" style="width:100%;" data-i18n="gen_btn">Generar Ficha Completa (1 crédito)</button>
+        </div>
+
+        <!-- RIGHT RESULT STAGE -->
+        <div class="panel-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+            <strong style="font-size:14px;color:var(--gold-bright);" data-i18n="stage_title">Resultado Editorial &amp; Ficha</strong>
+            <div id="compareToggle" class="pill-row" style="display:none;">
+              <button type="button" class="chip-opt active" data-view="after" data-i18n="v_after">Campaña</button>
+              <button type="button" class="chip-opt" data-view="before" data-i18n="v_before">Original</button>
+            </div>
+          </div>
+
+          <div class="stage-img-wrap" id="stageWrap">
+            <div id="stageEmpty" style="padding:32px;text-align:center;color:var(--ivory-subtle);font-size:14px;" data-i18n="stage_empty">Aquí aparecerá tu fotografía editorial de pasarela junto con el copy listo para publicar.</div>
+            <div id="stageLoading" class="shimmer-loader" style="display:none;">
+              <strong style="display:block;font-size:16px;margin-bottom:6px;" data-i18n="loading_t">Dirigiendo sesión fotográfica con IA...</strong>
+              <span style="font-size:13px;color:var(--ivory-muted);" data-i18n="loading_s">Preservando corte y textura real + redactando ficha comercial (~10–25s).</span>
+            </div>
+            <img id="stageImg" src="" alt="Resultado generado" style="display:none;" />
+          </div>
+
+          <div id="resultActions" style="display:none;flex-wrap:wrap;gap:10px;margin-top:14px;">
+            <a id="downloadLink" href="#" download="idol-ai-campaign.jpg" class="btn btn-primary btn-sm" data-i18n="btn_download">Descargar HD</a>
+            <button id="copyAllBtn" type="button" class="btn btn-ghost btn-sm" data-i18n="btn_copy_all">Copiar toda la ficha</button>
+            <button type="button" class="btn btn-ghost btn-sm" disabled title="Disponible en Fase 2" style="opacity:0.6;cursor:not-allowed;" data-i18n="btn_animate">Animar 9:16 (Fase 2 · Próximamente)</button>
+          </div>
+
+          <div id="copySheet" style="display:none;margin-top:16px;">
+            <div class="sheet-field">
+              <div class="sheet-head"><span data-i18n="f_title">Nombre de Prenda</span><button type="button" class="chip-opt copy-one" data-target="sheetName">Copiar</button></div>
+              <div id="sheetName" style="font-weight:600;font-size:15px;"></div>
+            </div>
+            <div class="sheet-field">
+              <div class="sheet-head"><span data-i18n="f_desc">Descripción Comercial</span><button type="button" class="chip-opt copy-one" data-target="sheetDesc">Copiar</button></div>
+              <div id="sheetDesc" style="font-size:13.5px;color:var(--ivory-muted);"></div>
+            </div>
+            <div class="sheet-field">
+              <div class="sheet-head"><span data-i18n="f_style">Notas de Estilismo</span><button type="button" class="chip-opt copy-one" data-target="sheetStyle">Copiar</button></div>
+              <div id="sheetStyle" style="font-size:13.5px;color:var(--ivory-muted);"></div>
+            </div>
+            <div class="sheet-field">
+              <div class="sheet-head"><span data-i18n="f_cap">Caption Instagram / WhatsApp</span><button type="button" class="chip-opt copy-one" data-target="sheetCaption">Copiar</button></div>
+              <div id="sheetCaption" style="font-size:13.5px;color:var(--ivory);"></div>
+              <div id="sheetTags" style="font-size:12px;color:var(--gold);margin-top:6px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HISTORY -->
+      <section style="margin-top:46px;">
+        <h2 class="display-h2" style="font-size:2rem;" data-i18n="hist_h2">Tus campañas generadas</h2>
+        <div id="historyGrid" class="history-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    let lang = localStorage.getItem("idol_studio_lang") === "en" ? "en" : "es";
+    let authMode = params.get("mode") === "login" ? "login" : "signup";
+    let token = localStorage.getItem("idol_studio_token") || "";
+    let currentUser = null;
+    let presets = [];
+    let selectedPreset = params.get("preset") || "nyfw_runway";
+    let selectedRatio = "4:5";
+    let selectedModel = "editorial_woman";
+    let copyLang = lang;
+    let garmentDataUrl = "";
+    let activeGen = null;
+
+    const I18N = {
+      es: {
+        logout: "Salir", back_home: "Inicio Studio", tab_signup: "Crear cuenta gratis", tab_login: "Iniciar sesión",
+        lbl_name: "Nombre completo", lbl_brand: "Boutique o marca (opcional)", lbl_email: "Correo electrónico",
+        email_hint: "Formato: nombre@tumarca.com", email_err: "Ingresa un correo electrónico válido.",
+        lbl_pass: "Contraseña (mínimo 6 caracteres)", pass_err: "La contraseña debe tener al menos 6 caracteres.",
+        btn_signup: "Crear cuenta gratis (2 créditos)", btn_login: "Entrar a mi estudio",
+        auth_trust: "Tus 2 primeras fichas completas son gratis · Sin tarjeta requerida.",
+        ws_eyebrow: "Estudio Creativo · Powered by Gemini", ws_h1: "Genera tu campaña editorial",
+        ws_sub: "Sube tu prenda, elige 1 de los 9 estilos y recibe foto HD + ficha comercial en segundos.",
+        buy_more: "+ Solicitar créditos por WhatsApp",
+        step1_lbl: "1. Sube la foto de tu prenda", up_tap: "Toca aquí o arrastra la foto de tu prenda",
+        up_sub: "Foto en gancho, maniquí o mesa · JPG, PNG, WEBP", up_change: "Cambiar foto",
+        step2_lbl: "2. Elige dirección de arte (sin prompts)", lbl_ratio: "Formato de salida",
+        lbl_model: "Casting / Sujeto", m_woman: "Modelo Mujer", m_man: "Modelo Hombre", m_prod: "Solo Prenda",
+        lbl_copy_lang: "Idioma de la ficha comercial", gen_btn: "Generar Ficha Completa (1 crédito)",
+        stage_title: "Resultado Editorial & Ficha", v_after: "Campaña", v_before: "Original",
+        stage_empty: "Aquí aparecerá tu fotografía editorial de pasarela junto con el copy listo para publicar.",
+        loading_t: "Dirigiendo sesión fotográfica con IA...", loading_s: "Preservando corte y textura real + redactando ficha comercial (~10–25s).",
+        btn_download: "Descargar HD", btn_copy_all: "Copiar toda la ficha", btn_animate: "Animar 9:16 (Fase 2 · Próximamente)",
+        f_title: "Nombre de Prenda", f_desc: "Descripción Comercial", f_style: "Notas de Estilismo", f_cap: "Caption Instagram / WhatsApp",
+        hist_h2: "Tus campañas generadas", credits_word: "créditos", pending_note: "Tu foto ya quedó cargada — crea tu cuenta o inicia sesión para generar ahora."
+      },
+      en: {
+        logout: "Sign out", back_home: "Studio Home", tab_signup: "Create free account", tab_login: "Sign in",
+        lbl_name: "Full name", lbl_brand: "Boutique or label (optional)", lbl_email: "Email address",
+        email_hint: "Format: you@brand.com", email_err: "Enter a valid email address.",
+        lbl_pass: "Password (min 6 characters)", pass_err: "Password must be at least 6 characters.",
+        btn_signup: "Create free account (2 credits)", btn_login: "Open my studio",
+        auth_trust: "Your first 2 complete campaigns are free · No card required.",
+        ws_eyebrow: "Creative Studio · Powered by Gemini", ws_h1: "Generate your editorial campaign",
+        ws_sub: "Upload your garment, pick 1 of 9 styles, and receive HD photography + full commercial copy.",
+        buy_more: "+ Request credits on WhatsApp",
+        step1_lbl: "1. Upload garment photo", up_tap: "Tap or drag your garment photo here",
+        up_sub: "Hanger, mannequin, or flat-lay · JPG, PNG, WEBP", up_change: "Change photo",
+        step2_lbl: "2. Choose art direction (zero prompts)", lbl_ratio: "Aspect ratio",
+        lbl_model: "Subject", m_woman: "Female Model", m_man: "Male Model", m_prod: "Garment Only",
+        lbl_copy_lang: "Product sheet language", gen_btn: "Generate Full Campaign (1 credit)",
+        stage_title: "Editorial Result & Product Sheet", v_after: "Campaign", v_before: "Original",
+        stage_empty: "Your editorial campaign photo and publish-ready copy will appear here.",
+        loading_t: "Directing your AI fashion shoot...", loading_s: "Preserving real garment detail & writing commercial sheet (~10–25s).",
+        btn_download: "Download HD", btn_copy_all: "Copy full sheet", btn_animate: "Animate 9:16 (Phase 2 · Soon)",
+        f_title: "Product Name", f_desc: "Commercial Description", f_style: "Styling Notes", f_cap: "Instagram / WhatsApp Caption",
+        hist_h2: "Your generated campaigns", credits_word: "credits", pending_note: "Your garment photo is staged — sign up or sign in to generate immediately."
+      }
+    };
+
+    function authHeaders() {
+      const h = { "Content-Type": "application/json" };
+      if (token) h["Authorization"] = "Bearer " + token;
+      return h;
+    }
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      const d = I18N[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.textContent = d[k];
+      });
+      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+      updateAuthUI();
+      renderPresets();
+      updateCreditBadge();
+    }
+
+    function updateCreditBadge() {
+      const pill = document.getElementById("userCreditPill");
+      if (currentUser) {
+        pill.style.display = "inline-flex";
+        pill.textContent = `${currentUser.credits} ${I18N[lang].credits_word}`;
+      } else {
+        pill.style.display = "none";
+      }
+    }
+
+    function updateAuthUI() {
+      const isSignup = authMode === "signup";
+      document.getElementById("tabSignup").classList.toggle("active", isSignup);
+      document.getElementById("tabLogin").classList.toggle("active", !isSignup);
+      document.getElementById("signupExtras").style.display = isSignup ? "grid" : "none";
+      document.getElementById("authSubmitBtn").textContent = isSignup ? I18N[lang].btn_signup : I18N[lang].btn_login;
+      document.getElementById("passInput").autocomplete = isSignup ? "new-password" : "current-password";
+      const pending = localStorage.getItem("idol_studio_pending_photo");
+      const pn = document.getElementById("pendingNotice");
+      if (pending && pending.startsWith("data:image/")) {
+        pn.textContent = I18N[lang].pending_note;
+        pn.className = "alert-box info";
+      } else {
+        pn.className = "alert-box";
+      }
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        lang = b.dataset.lang;
+        localStorage.setItem("idol_studio_lang", lang);
+        applyLang();
+      });
+    });
+
+    document.getElementById("tabSignup").addEventListener("click", () => { authMode = "signup"; updateAuthUI(); });
+    document.getElementById("tabLogin").addEventListener("click", () => { authMode = "login"; updateAuthUI(); });
+
+    // Accessible :user-invalid ARIA sync & fallback (Modern Web Guidance)
+    (function setupAriaValidation() {
+      const linkErr = (el, shown) => {
+        const eid = el.dataset.error;
+        if (!eid) return;
+        const ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter((x) => x && x !== eid);
+        if (shown) ids.push(eid);
+        if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+        else el.removeAttribute("aria-describedby");
+      };
+      const sync = (el) => {
+        if (!el.matches?.("input")) return;
+        const invalid = el.matches(":user-invalid") || el.classList.contains("user-invalid-fallback");
+        el.setAttribute("aria-invalid", invalid ? "true" : "false");
+        linkErr(el, invalid);
+      };
+      document.querySelectorAll("#authForm input").forEach((el) => el.setAttribute("aria-invalid", "false"));
+      document.addEventListener("blur", (e) => {
+        if (!CSS.supports("selector(:user-invalid)") && e.target.checkValidity) {
+          const ok = e.target.validity.valid;
+          e.target.classList.toggle("user-invalid-fallback", !ok);
+          e.target.classList.toggle("user-valid-fallback", ok);
+        }
+        sync(e.target);
+      }, true);
+      document.addEventListener("input", (e) => sync(e.target));
+    })();
+
+    document.getElementById("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const emailEl = document.getElementById("emailInput");
+      const passEl = document.getElementById("passInput");
+      const errBox = document.getElementById("authError");
+      errBox.className = "alert-box";
+      if (!emailEl.checkValidity() || !passEl.checkValidity()) {
+        emailEl.classList.toggle("user-invalid-fallback", !emailEl.validity.valid);
+        passEl.classList.toggle("user-invalid-fallback", !passEl.validity.valid);
+        ( !emailEl.validity.valid ? emailEl : passEl ).focus();
+        return;
+      }
+      const endpoint = authMode === "signup" ? "/api/idol-studio/auth/register" : "/api/idol-studio/auth/login";
+      const payload = {
+        email: emailEl.value.trim(),
+        password: passEl.value,
+        full_name: document.getElementById("fullName").value.trim(),
+        brand_name: document.getElementById("brandName").value.trim()
+      };
+      try {
+        const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+        const data = await res.json();
+        if (!res.ok) {
+          errBox.textContent = data.detail || "No se pudo iniciar sesión.";
+          errBox.className = "alert-box error";
+          return;
+        }
+        token = data.token || "";
+        if (token) localStorage.setItem("idol_studio_token", token);
+        currentUser = data.user;
+        enterWorkspace();
+      } catch (err) {
+        errBox.textContent = "Error de conexión. Intenta nuevamente.";
+        errBox.className = "alert-box error";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await fetch("/api/idol-studio/auth/logout", { method: "POST", headers: authHeaders() }).catch(() => {});
+      localStorage.removeItem("idol_studio_token");
+      token = "";
+      currentUser = null;
+      document.getElementById("studioSection").style.display = "none";
+      document.getElementById("logoutBtn").style.display = "none";
+      document.getElementById("authSection").style.display = "block";
+      updateCreditBadge();
+    });
+
+    function renderPresets() {
+      const box = document.getElementById("presetPicker");
+      if (!presets.length) return;
+      box.innerHTML = presets.map((p) => `
+        <button type="button" class="preset-opt ${p.id === selectedPreset ? "active" : ""}" data-pid="${p.id}">
+          <strong>${lang === "en" ? p.name_en : p.name_es}</strong>
+          <span>${lang === "en" ? p.tag_en : p.tag_es}</span>
+        </button>
+      `).join("");
+      box.querySelectorAll(".preset-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedPreset = btn.dataset.pid;
+          renderPresets();
+        });
+      });
+    }
+
+    function bindPills(containerId, cb) {
+      const root = document.getElementById(containerId);
+      root.querySelectorAll(".chip-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          root.querySelectorAll(".chip-opt").forEach((b) => b.classList.toggle("active", b === btn));
+          cb(btn.dataset.val);
+        });
+      });
+    }
+    bindPills("ratioPills", (v) => { selectedRatio = v; });
+    bindPills("modelPills", (v) => { selectedModel = v; });
+    bindPills("copyLangPills", (v) => { copyLang = v; });
+
+    function loadGarmentDataUrl(dataUrl) {
+      garmentDataUrl = dataUrl;
+      const img = document.getElementById("garmentPreview");
+      img.src = dataUrl;
+      img.style.display = "block";
+      document.getElementById("uploadPrompt").style.display = "none";
+      document.getElementById("changePhotoBtn").style.display = "inline-flex";
+    }
+
+    function handleFile(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const maxDim = 1280;
+          let w = im.naturalWidth, h = im.naturalHeight;
+          if (w > maxDim || h > maxDim) {
+            const scale = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+          }
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          c.getContext("2d").drawImage(im, 0, 0, w, h);
+          loadGarmentDataUrl(c.toDataURL("image/jpeg", 0.88));
+        };
+        im.src = r.result;
+      };
+      r.readAsDataURL(file);
+    }
+
+    const gInput = document.getElementById("garmentInput");
+    const uBox = document.getElementById("uploadBox");
+    uBox.addEventListener("click", () => gInput.click());
+    gInput.addEventListener("change", (e) => { if (e.target.files[0]) handleFile(e.target.files[0]); });
+    uBox.addEventListener("dragover", (e) => { e.preventDefault(); });
+    uBox.addEventListener("drop", (e) => { e.preventDefault(); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+
+    function mediaUrl(path) {
+      return token ? `${path}?token=${encodeURIComponent(token)}` : path;
+    }
+
+    function showGeneration(gen) {
+      activeGen = gen;
+      document.getElementById("stageEmpty").style.display = "none";
+      document.getElementById("stageLoading").style.display = "none";
+      const sImg = document.getElementById("stageImg");
+      sImg.src = mediaUrl(gen.output_url);
+      sImg.style.display = "block";
+      document.getElementById("compareToggle").style.display = "flex";
+      document.querySelectorAll("#compareToggle .chip-opt").forEach((b) => b.classList.toggle("active", b.dataset.view === "after"));
+      const dl = document.getElementById("downloadLink");
+      dl.href = mediaUrl(gen.output_url);
+      dl.download = `idol-studio-${gen.id}.jpg`;
+      document.getElementById("resultActions").style.display = "flex";
+      document.getElementById("copySheet").style.display = "block";
+      document.getElementById("sheetName").textContent = gen.product_name || "";
+      document.getElementById("sheetDesc").textContent = gen.description || "";
+      document.getElementById("sheetStyle").textContent = gen.styling_notes || "";
+      document.getElementById("sheetCaption").textContent = gen.social_caption || "";
+      document.getElementById("sheetTags").textContent = (gen.hashtags || []).join(" ");
+    }
+
+    document.querySelectorAll("#compareToggle .chip-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!activeGen) return;
+        document.querySelectorAll("#compareToggle .chip-opt").forEach((b) => b.classList.toggle("active", b === btn));
+        document.getElementById("stageImg").src = mediaUrl(btn.dataset.view === "before" ? activeGen.input_url : activeGen.output_url);
+      });
+    });
+
+    document.querySelectorAll(".copy-one").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const txt = document.getElementById(btn.dataset.target).textContent;
+        navigator.clipboard.writeText(txt || "");
+        const prev = btn.textContent;
+        btn.textContent = "✓";
+        setTimeout(() => { btn.textContent = prev; }, 1200);
+      });
+    });
+
+    document.getElementById("copyAllBtn").addEventListener("click", () => {
+      if (!activeGen) return;
+      const all = `${activeGen.product_name}\n\n${activeGen.description}\n\nEstilismo / Styling: ${activeGen.styling_notes}\n\n${activeGen.social_caption}\n${(activeGen.hashtags || []).join(" ")}`;
+      navigator.clipboard.writeText(all);
+    });
+
+    async function loadHistory() {
+      try {
+        const res = await fetch("/api/idol-studio/generations", { headers: authHeaders() });
+        if (!res.ok) return;
+        const data = await res.json();
+        const grid = document.getElementById("historyGrid");
+        const items = data.generations || [];
+        grid.innerHTML = items.map((g) => `
+          <div class="hist-card" data-gid="${g.id}">
+            <img src="${mediaUrl(g.output_url)}" alt="${g.product_name}" loading="lazy" />
+            <div class="hist-card-body">
+              <strong style="display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${g.product_name || g.preset_name}</strong>
+              <span style="font-size:12px;color:var(--ivory-subtle);">${g.preset_name} · ${g.aspect_ratio}</span>
+            </div>
+          </div>
+        `).join("");
+        grid.querySelectorAll(".hist-card").forEach((card, idx) => {
+          card.addEventListener("click", () => showGeneration(items[idx]));
+        });
+      } catch (e) {}
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", async () => {
+      const alertBox = document.getElementById("studioAlert");
+      alertBox.className = "alert-box";
+      if (!garmentDataUrl) {
+        alertBox.textContent = lang === "en" ? "Please upload a garment photo first." : "Sube primero la foto de tu prenda.";
+        alertBox.className = "alert-box error";
+        return;
+      }
+      const btn = document.getElementById("generateBtn");
+      btn.disabled = true;
+      document.getElementById("stageEmpty").style.display = "none";
+      document.getElementById("stageImg").style.display = "none";
+      document.getElementById("stageLoading").style.display = "block";
+      try {
+        const res = await fetch("/api/idol-studio/generate", {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({
+            image_base64: garmentDataUrl,
+            preset_id: selectedPreset,
+            aspect_ratio: selectedRatio,
+            language: copyLang,
+            model_vibe: selectedModel
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          document.getElementById("stageLoading").style.display = "none";
+          document.getElementById("stageEmpty").style.display = "block";
+          alertBox.textContent = data.detail || "No se pudo generar la campaña.";
+          alertBox.className = "alert-box error";
+          return;
+        }
+        if (typeof data.credits === "number" && currentUser) {
+          currentUser.credits = data.credits;
+          updateCreditBadge();
+        }
+        showGeneration(data.generation);
+        loadHistory();
+      } catch (err) {
+        document.getElementById("stageLoading").style.display = "none";
+        document.getElementById("stageEmpty").style.display = "block";
+        alertBox.textContent = "Error de red durante la generación.";
+        alertBox.className = "alert-box error";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function enterWorkspace() {
+      document.getElementById("authSection").style.display = "none";
+      document.getElementById("studioSection").style.display = "block";
+      document.getElementById("logoutBtn").style.display = "inline-flex";
+      updateCreditBadge();
+      const pending = localStorage.getItem("idol_studio_pending_photo");
+      if (pending && pending.startsWith("data:image/")) {
+        loadGarmentDataUrl(pending);
+        localStorage.removeItem("idol_studio_pending_photo");
+      }
+      await loadHistory();
+    }
+
+    async function boot() {
+      applyLang();
+      try {
+        const pRes = await fetch("/api/idol-studio/presets");
+        if (pRes.ok) {
+          const pData = await pRes.json();
+          presets = pData.presets || [];
+          renderPresets();
+        }
+      } catch (e) {}
+
+      try {
+        const meRes = await fetch("/api/idol-studio/auth/me", { headers: authHeaders() });
+        if (meRes.ok) {
+          const meData = await meRes.json();
+          if (meData.user) {
+            currentUser = meData.user;
+            enterWorkspace();
+            return;
+          }
+        }
+      } catch (e) {}
+
+      document.getElementById("authSection").style.display = "block";
+      updateAuthUI();
+    }
+
+    boot();
+  })();
+  </script>
+</body>
+</html>

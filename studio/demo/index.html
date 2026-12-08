@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agendar Demo 1-a-1 · IDOL AI Studio | The Elite Lab</title>
+  <link rel="icon" href="/assets/logo.png" />
+  <link rel="stylesheet" href="/studio/studio.css?v=20261208" />
+  <style>
+    .demo-wrap {
+      max-width: 980px;
+      margin: 42px auto 72px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (min-width: 880px) {
+      .demo-wrap {
+        grid-template-columns: 0.9fr 1.1fr;
+      }
+    }
+    .panel-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+    .confirm-box {
+      display: none;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-gold);
+      background: var(--gold-soft);
+      padding: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-nav">
+    <div class="container studio-nav-inner">
+      <a href="/studio/" class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">IF</span>
+        <span class="brand-text">
+          <span class="brand-title">IDOL AI STUDIO</span>
+          <span class="brand-sub">The Elite Lab</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <a href="/studio/" class="btn btn-ghost btn-sm">← Volver</a>
+        <a href="/studio/crear/?mode=signup" class="btn btn-primary btn-sm">Crear gratis</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="demo-wrap">
+      <div>
+        <span class="eyebrow">Demostración Privada · 30 Min</span>
+        <h1 class="display-h2" style="margin-top:16px;">Mira tus propias prendas en pasarela antes de elegir plan</h1>
+        <p class="lead" style="font-size:15px;">En una sesión breve por video o WhatsApp transformamos 2 prendas reales de tu boutique o colección en vivo y te ayudamos a configurar tu catálogo.</p>
+        <ul class="price-list" style="margin-top:22px;">
+          <li>Prueba en vivo con fotos reales de tu celular</li>
+          <li>Configuración de tus 9 escenarios ideales (NYFW, Resort, Editorial)</li>
+          <li>Sin compromiso ni tarjeta requerida</li>
+        </ul>
+      </div>
+
+      <div class="panel-card">
+        <form id="demoForm" novalidate style="display:grid;gap:14px;">
+          <div class="field">
+            <label for="dName">Nombre completo</label>
+            <input class="input" id="dName" name="full_name" required autocomplete="name" data-error="dNameErr" placeholder="Camila Mendoza" />
+            <div id="dNameErr" class="error-msg">Ingresa tu nombre completo.</div>
+          </div>
+
+          <div class="field">
+            <label for="dEmail">Correo electrónico</label>
+            <span id="dEmailHint" class="hint">Formato: nombre@tuboutique.com</span>
+            <input class="input" id="dEmail" name="email" type="email" required autocomplete="email" aria-describedby="dEmailHint" data-error="dEmailErr" placeholder="camila@boutique.com" />
+            <div id="dEmailErr" class="error-msg">Ingresa un correo electrónico válido.</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:125px 1fr;gap:10px;">
+            <div class="field">
+              <label for="dCode">País</label>
+              <select class="select" id="dCode" name="country_code">
+                <option value="+1">+1 US / PR</option>
+                <option value="+52">+52 MX</option>
+                <option value="+57">+57 CO</option>
+                <option value="+58">+58 VE</option>
+                <option value="+51">+51 PE</option>
+                <option value="+34">+34 ES</option>
+                <option value="+54">+54 AR</option>
+                <option value="+56">+56 CL</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="dPhone">WhatsApp</label>
+              <input class="input" id="dPhone" name="phone" type="tel" required autocomplete="tel-national" data-error="dPhoneErr" placeholder="786 555 0199" />
+              <div id="dPhoneErr" class="error-msg">Ingresa tu número de WhatsApp.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dType">Tipo de negocio</label>
+            <select class="select" id="dType" name="business_type">
+              <option value="Boutique / Tienda">Boutique / Tienda de moda</option>
+              <option value="Diseñador independiente">Diseñador independiente / Atelier</option>
+              <option value="Marca e-commerce">Marca e-commerce / Catálogo</option>
+              <option value="Agencia / Producción">Agencia / Fotografía / Pasarela</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="dNotes">¿Qué prendas te gustaría probar en la demo? (opcional)</label>
+            <textarea class="textarea" id="dNotes" name="notes" rows="3" placeholder="Vestidos de noche, trajes resort, catálogo mensual..."></textarea>
+          </div>
+
+          <div id="demoFormErr" class="error-msg"></div>
+          <button id="demoSubmitBtn" type="submit" class="btn btn-primary btn-lg" style="width:100%;">Confirmar y agendar demo →</button>
+        </form>
+
+        <div id="confirmBox" class="confirm-box">
+          <strong style="display:block;font-family:var(--font-display);font-size:1.6rem;color:var(--gold-bright);">¡Registro recibido!</strong>
+          <p style="font-size:14px;color:var(--ivory-muted);margin:8px 0 18px;">Ya guardamos tus datos en The Elite Lab. Confirma tu horario directo por WhatsApp o entra ya al estudio con tus 2 créditos gratuitos:</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a id="waScheduleLink" href="https://wa.me/17866475982" target="_blank" rel="noopener" class="btn btn-primary">Confirmar horario por WhatsApp →</a>
+            <a href="/studio/crear/?mode=signup" class="btn btn-ghost">Probar ahora gratis (2 créditos)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    const form = document.getElementById("demoForm");
+    const syncField = (el) => {
+      if (!el.matches?.("input, select, textarea")) return;
+      const eid = el.dataset.error;
+      const invalid = el.matches(":user-invalid") || el.classList.contains("user-invalid-fallback");
+      el.setAttribute("aria-invalid", invalid ? "true" : "false");
+      if (eid) {
+        const ids = (el.getAttribute("aria-describedby") || "").split(/\s+/).filter((x) => x && x !== eid);
+        if (invalid) ids.push(eid);
+        if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+        else el.removeAttribute("aria-describedby");
+      }
+    };
+    document.querySelectorAll("#demoForm input, #demoForm select, #demoForm textarea").forEach((el) => el.setAttribute("aria-invalid", "false"));
+    document.addEventListener("blur", (e) => {
+      if (!CSS.supports("selector(:user-invalid)") && e.target.checkValidity) {
+        e.target.classList.toggle("user-invalid-fallback", !e.target.validity.valid);
+      }
+      syncField(e.target);
+    }, true);
+    document.addEventListener("input", (e) => syncField(e.target));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const reqs = [...form.querySelectorAll("[required]")];
+      const bad = reqs.find((el) => !el.checkValidity());
+      if (bad) {
+        reqs.forEach((el) => {
+          if (!el.validity.valid) el.classList.add("user-invalid-fallback");
+          syncField(el);
+        });
+        bad.focus();
+        return;
+      }
+      const btn = document.getElementById("demoSubmitBtn");
+      btn.disabled = true;
+      const payload = {
+        full_name: document.getElementById("dName").value.trim(),
+        email: document.getElementById("dEmail").value.trim(),
+        country_code: document.getElementById("dCode").value,
+        phone: document.getElementById("dPhone").value.trim(),
+        business_type: document.getElementById("dType").value,
+        notes: document.getElementById("dNotes").value.trim()
+      };
+      try {
+        const res = await fetch("/api/idol-studio/demo-lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          const err = document.getElementById("demoFormErr");
+          err.textContent = data.detail || "No se pudo enviar tu solicitud.";
+          err.style.display = "block";
+          btn.disabled = false;
+          return;
+        }
+        form.style.display = "none";
+        const msg = encodeURIComponent(`Hola, soy ${payload.full_name} (${payload.business_type}). Acabo de registrarme en IDOL AI Studio para agendar mi demo 1-a-1.`);
+        document.getElementById("waScheduleLink").href = `https://wa.me/17866475982?text=${msg}`;
+        document.getElementById("confirmBox").style.display = "block";
+      } catch (err) {
+        btn.disabled = false;
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
