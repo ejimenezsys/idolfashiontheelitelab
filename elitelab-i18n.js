@@ -154,6 +154,10 @@
     "Curated Editorial Selection // 2024": "Selección Editorial Curada // 2024",
     "Email": "Correo",
     "Portfolio PDF": "Portafolio PDF",
+    "Explore NYFW Bootcamp 2027": "Explorar Bootcamp NYFW 2027",
+    "← Back to Elite Lab": "← Volver a Elite Lab",
+    "Stop using gmail. Get your professional email (": "Deja de usar Gmail. Obtén tu correo profesional (",
+    ") that fits the standard of high-end agencies.": ") a la altura de las agencias de primer nivel.",
     "Infrastructure by Idol Fashion Lab": "Infraestructura por Idol Fashion Lab",
     "All Rights Reserved 2026": "Todos los Derechos Reservados 2026",
 
@@ -248,6 +252,10 @@
       langPill.textContent = lang === "es" ? "ESPAÑOL · SWITCH TO EN" : "ENGLISH · CAMBIAR A ES";
       langPill.setAttribute("aria-pressed", lang === "es" ? "true" : "false");
     }
+    var backPill = document.getElementById("elitelab-back-pill");
+    if (backPill) {
+      backPill.textContent = lang === "es" ? "← Volver a Elite Lab" : "← Back to Elite Lab";
+    }
     var bootPill = document.getElementById("elitelab-bootcamp-pill");
     if (bootPill) {
       var nextBoot = lang === "es" ? "BOOTCAMP NYFW 2027 · 8–10 FEB →" : "NYFW BOOTCAMP 2027 · FEB 8–10 →";
@@ -306,21 +314,35 @@
 
   function mountFallbackLangPill() {
     var path = window.location.pathname || "/";
+    if (path.indexOf("/models/") !== -1 && !document.getElementById("elitelab-back-pill")) {
+      var back = document.createElement("a");
+      back.id = "elitelab-back-pill";
+      back.href = "/model-portfolios/";
+      back.setAttribute(
+        "style",
+        "position:fixed;top:16px;left:16px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(10,10,12,0.9);color:#ffffff;font-family:monospace;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,255,255,0.28);box-shadow:0 8px 24px rgba(0,0,0,0.45);backdrop-filter:blur(10px);"
+      );
+      document.documentElement.appendChild(back);
+    }
     var needsPill = path.indexOf("/models/") !== -1 || path.indexOf("/login") !== -1 || path.indexOf("/register") !== -1;
-    if (!needsPill || document.getElementById("elitelab-lang-pill")) return;
-
-    var btn = document.createElement("button");
-    btn.id = "elitelab-lang-pill";
-    btn.type = "button";
-    btn.setAttribute(
-      "style",
-      "position:fixed;top:16px;right:16px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(10,10,12,0.9);color:#ffffff;font-family:monospace;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;border:1px solid #e831e3;box-shadow:0 8px 24px rgba(0,0,0,0.55);backdrop-filter:blur(10px);"
-    );
-    btn.addEventListener("click", function () {
-      var cur = getLang();
-      setLanguageAndApply(cur === "es" ? "en" : "es");
-    });
-    document.documentElement.appendChild(btn);
+    if (!needsPill) {
+      updateFloatingControls(getLang());
+      return;
+    }
+    if (!document.getElementById("elitelab-lang-pill")) {
+      var btn = document.createElement("button");
+      btn.id = "elitelab-lang-pill";
+      btn.type = "button";
+      btn.setAttribute(
+        "style",
+        "position:fixed;top:16px;right:16px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(10,10,12,0.9);color:#ffffff;font-family:monospace;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;border:1px solid #e831e3;box-shadow:0 8px 24px rgba(0,0,0,0.55);backdrop-filter:blur(10px);"
+      );
+      btn.addEventListener("click", function () {
+        var cur = getLang();
+        setLanguageAndApply(cur === "es" ? "en" : "es");
+      });
+      document.documentElement.appendChild(btn);
+    }
     updateFloatingControls(getLang());
   }
 
