@@ -819,7 +819,7 @@ async def studio_logout(request: Request):
 async def studio_me(request: Request):
     user = _get_session_user(request)
     if not user:
-        return JSONResponse({"ok": False, "authenticated": False, "user": None}, status_code=401)
+        return JSONResponse({"ok": False, "authenticated": False, "user": None}, status_code=200)
     return {"ok": True, "authenticated": True, "user": user}
 
 
