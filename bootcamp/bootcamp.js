@@ -62,18 +62,23 @@
       intentInfoDesc: "Quiero detalles de inversión, requisitos e itinerario.",
       labelFullName: "Nombre completo",
       hintFullName: "Tal como aparecerá en tu acreditación y compcard.",
+      phFullName: "Escribe tu nombre y apellido...",
       errFullName: "Error: Ingresa tu nombre y apellido completo (mínimo 2 caracteres).",
       labelEmail: "Correo electrónico",
       hintEmail: "Formato: tu@correo.com",
+      phEmail: "tu@correo.com",
       errEmail: "Error: Ingresa un correo electrónico válido con formato tu@correo.com.",
       labelPhone: "WhatsApp / Teléfono",
       hintPhone: "Incluye código de país, ej. +1 786 647 5982.",
+      phPhone: "+1 786 647 5982",
       errPhone: "Error: Ingresa un número de WhatsApp válido (mínimo 7 dígitos).",
       labelInstagram: "Instagram o Portafolio",
       hintInstagram: "Ejemplo: @tuusuario o enlace web.",
+      phInstagram: "@tuusuario o enlace de portafolio",
       errInstagram: "Error: Ingresa tu usuario de Instagram o enlace de portafolio.",
       labelCity: "Ciudad y País",
       hintCity: "Ejemplo: Miami, FL / New York / Caracas.",
+      phCity: "Miami, FL / New York / Caracas",
       errCity: "Error: Indica tu ciudad y país de origen.",
       labelLevel: "Nivel actual en modelaje (Opcional)",
       levelOptDefault: "Selecciona una opción",
@@ -159,18 +164,23 @@
       intentInfoDesc: "Send me investment details, requirements, and schedule.",
       labelFullName: "Full Name",
       hintFullName: "As it will appear on your accreditation and compcard.",
+      phFullName: "Enter your full name...",
       errFullName: "Error: Enter your full name (at least 2 characters).",
       labelEmail: "Email Address",
       hintEmail: "Format: you@example.com",
+      phEmail: "you@example.com",
       errEmail: "Error: Enter a valid email address in the format you@example.com.",
       labelPhone: "WhatsApp / Mobile",
       hintPhone: "Include country code, e.g. +1 786 647 5982.",
+      phPhone: "+1 786 647 5982",
       errPhone: "Error: Enter a valid WhatsApp number (at least 7 digits).",
       labelInstagram: "Instagram or Portfolio",
       hintInstagram: "Example: @handle or portfolio URL.",
+      phInstagram: "@yourhandle or portfolio link",
       errInstagram: "Error: Enter your Instagram handle or portfolio URL.",
       labelCity: "City & Country",
       hintCity: "Example: Miami, FL / New York / Madrid.",
+      phCity: "Miami, FL / New York / Madrid",
       errCity: "Error: Enter your city and country.",
       labelLevel: "Current modeling level (Optional)",
       levelOptDefault: "Select an option",
@@ -223,6 +233,11 @@
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
       if (dict[key]) el.textContent = dict[key];
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-placeholder");
+      if (dict[key]) el.setAttribute("placeholder", dict[key]);
     });
 
     if (flyerImg) flyerImg.setAttribute("alt", dict.flyerAlt);
