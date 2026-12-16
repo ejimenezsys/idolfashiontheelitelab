@@ -179,6 +179,67 @@
       font-size: 13px;
       font-weight: 600;
     }
+    .command-box {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(160deg, rgba(201, 179, 140, 0.08), rgba(11, 11, 14, 0.96));
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .cmd-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .cmd-row .textarea {
+      flex: 1;
+      min-height: 54px;
+      resize: vertical;
+      font-size: 13.5px;
+      padding: 10px 12px;
+    }
+    .mic-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-gold);
+      background: rgba(201, 179, 140, 0.1);
+      color: var(--gold-bright);
+      padding: 0 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .mic-btn:hover {
+      background: rgba(201, 179, 140, 0.2);
+    }
+    .mic-btn.recording {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      animation: micPulse 1.2s infinite ease-in-out;
+    }
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    }
+    .cmd-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    @media (max-width: 560px) {
+      .cmd-row {
+        flex-direction: column;
+      }
+      .mic-btn {
+        min-height: 42px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -305,6 +366,14 @@
                 <button type="button" class="chip-opt" data-val="en">English</button>
               </div>
             </div>
+
+            <div>
+              <strong style="display:block;font-size:12.5px;margin-bottom:7px;color:var(--gold-bright);" data-i18n="lbl_custom_prompt">3. Instrucción extra o dictado por voz (opcional)</strong>
+              <div class="cmd-row">
+                <textarea id="customPromptInput" class="textarea" rows="2" maxlength="600" placeholder="Ej: Fondo de pasarela oscura, luz lateral dorada, tacones negros minimalistas..." data-i18n-ph="ph_custom_prompt"></textarea>
+                <button id="customMicBtn" type="button" class="mic-btn" title="Dictar instrucción por voz" data-i18n="mic_btn">🎙️ Dictar</button>
+              </div>
+            </div>
           </div>
 
           <button id="generateBtn" type="button" class="btn btn-primary btn-lg" style="width:100%;" data-i18n="gen_btn">Generar Ficha Completa (1 crédito)</button>
@@ -333,6 +402,24 @@
             <a id="downloadLink" href="#" download="idol-ai-campaign.jpg" class="btn btn-primary btn-sm" data-i18n="btn_download">Descargar HD</a>
             <button id="copyAllBtn" type="button" class="btn btn-ghost btn-sm" data-i18n="btn_copy_all">Copiar toda la ficha</button>
             <button type="button" class="btn btn-ghost btn-sm" disabled title="Disponible en Fase 2" style="opacity:0.6;cursor:not-allowed;" data-i18n="btn_animate">Animar 9:16 (Fase 2 · Próximamente)</button>
+          </div>
+
+          <div id="refineBox" class="command-box" style="display:none;margin-top:16px;">
+            <div>
+              <strong style="display:block;font-size:13.5px;color:var(--gold-bright);" data-i18n="refine_title">✨ ¿Quieres ajustar algo en esta foto? Escribe o dicta tu instrucción</strong>
+              <span style="display:block;font-size:12px;color:var(--ivory-muted);margin-top:2px;" data-i18n="refine_sub">Cambia fondo, iluminación, pose, accesorios o peinado conservando intacta tu prenda real.</span>
+            </div>
+            <div class="cmd-row">
+              <textarea id="refineInput" class="textarea" rows="2" maxlength="600" placeholder="Ej: Cambia el fondo a mármol blanco iluminado de noche y agrega aretes dorados..." data-i18n-ph="ph_refine"></textarea>
+              <button id="refineMicBtn" type="button" class="mic-btn" title="Dictar cambio por voz" data-i18n="mic_voice_btn">🎙️ Dictar voz</button>
+            </div>
+            <div class="cmd-chips" id="refineChips">
+              <button type="button" class="chip-opt refine-chip" data-label-es="Cambiar pose y ángulo" data-label-en="Change pose & angle" data-es="Cambiar pose a un plano tres cuartos más editorial y dinámico" data-en="Change pose to a more dynamic three-quarter editorial angle">Cambiar pose y ángulo</button>
+              <button type="button" class="chip-opt refine-chip" data-label-es="Cabello recogido + joyería dorada" data-label-en="Updo hair + gold jewelry" data-es="Cabello recogido elegante y aretes minimalistas dorados" data-en="Sleek updo hairstyle and minimalist gold sculptural earrings">Cabello recogido + joyería dorada</button>
+              <button type="button" class="chip-opt refine-chip" data-label-es="Fondo pasarela nocturna NYFW" data-label-en="Night NYFW runway backdrop" data-es="Cambiar fondo a pasarela nocturna de Nueva York con reflectores dramáticos" data-en="Change background to a nighttime New York runway with dramatic spotlights">Fondo pasarela nocturna NYFW</button>
+              <button type="button" class="chip-opt refine-chip" data-label-es="Luz más dramática editorial" data-label-en="Dramatic editorial lighting" data-es="Iluminación cinematográfica más dramática estilo portada de lujo" data-en="More dramatic cinematic luxury magazine editorial lighting">Luz más dramática editorial</button>
+            </div>
+            <button id="refineBtn" type="button" class="btn btn-primary" style="width:100%;" data-i18n="refine_btn">✨ Aplicar cambio a esta foto (1 crédito)</button>
           </div>
 
           <div id="copySheet" style="display:none;margin-top:16px;">
@@ -401,7 +488,16 @@
         loading_t: "Dirigiendo sesión fotográfica con IA...", loading_s: "Preservando corte y textura real + redactando ficha comercial (~10–25s).",
         btn_download: "Descargar HD", btn_copy_all: "Copiar toda la ficha", btn_animate: "Animar 9:16 (Fase 2 · Próximamente)",
         f_title: "Nombre de Prenda", f_desc: "Descripción Comercial", f_style: "Notas de Estilismo", f_cap: "Caption Instagram / WhatsApp",
-        hist_h2: "Tus campañas generadas", credits_word: "créditos", pending_note: "Tu foto ya quedó cargada — crea tu cuenta o inicia sesión para generar ahora."
+        hist_h2: "Tus campañas generadas", credits_word: "créditos", pending_note: "Tu foto ya quedó cargada — crea tu cuenta o inicia sesión para generar ahora.",
+        lbl_custom_prompt: "3. Instrucción extra o dictado por voz (opcional)",
+        ph_custom_prompt: "Ej: Fondo de pasarela oscura, luz lateral dorada, tacones negros minimalistas...",
+        mic_btn: "🎙️ Dictar", mic_voice_btn: "🎙️ Dictar voz",
+        refine_title: "✨ ¿Quieres ajustar algo en esta foto? Escribe o dicta tu instrucción",
+        refine_sub: "Cambia fondo, iluminación, pose, accesorios o peinado conservando intacta tu prenda real.",
+        ph_refine: "Ej: Cambia el fondo a mármol blanco iluminado de noche y agrega aretes dorados...",
+        refine_btn: "✨ Aplicar cambio a esta foto (1 crédito)",
+        loading_refine_t: "Aplicando tu ajuste personalizado con IA...",
+        loading_refine_s: "Editando escena/estilismo mientras conservamos tu prenda real (~8–18s)."
       },
       en: {
         logout: "Sign out", back_home: "Studio Home", tab_signup: "Create free account", tab_login: "Sign in",
@@ -423,7 +519,16 @@
         loading_t: "Directing your AI fashion shoot...", loading_s: "Preserving real garment detail & writing commercial sheet (~10–25s).",
         btn_download: "Download HD", btn_copy_all: "Copy full sheet", btn_animate: "Animate 9:16 (Phase 2 · Soon)",
         f_title: "Product Name", f_desc: "Commercial Description", f_style: "Styling Notes", f_cap: "Instagram / WhatsApp Caption",
-        hist_h2: "Your generated campaigns", credits_word: "credits", pending_note: "Your garment photo is staged — sign up or sign in to generate immediately."
+        hist_h2: "Your generated campaigns", credits_word: "credits", pending_note: "Your garment photo is staged — sign up or sign in to generate immediately.",
+        lbl_custom_prompt: "3. Extra instruction or voice prompt (optional)",
+        ph_custom_prompt: "E.g. Dark runway backdrop, golden sidelight, minimalist black heels...",
+        mic_btn: "🎙️ Dictate", mic_voice_btn: "🎙️ Voice dictate",
+        refine_title: "✨ Want to adjust this photo? Type or dictate your command",
+        refine_sub: "Change background, lighting, pose, hair, or accessories while keeping your real garment intact.",
+        ph_refine: "E.g. Change background to illuminated white marble at night and add gold earrings...",
+        refine_btn: "✨ Apply change to this photo (1 credit)",
+        loading_refine_t: "Applying your custom edit with AI...",
+        loading_refine_s: "Refining scene & styling while keeping your real garment faithful (~8–18s)."
       }
     };
 
@@ -439,6 +544,14 @@
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const k = el.getAttribute("data-i18n");
         if (d[k]) el.textContent = d[k];
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+        const k = el.getAttribute("data-i18n-ph");
+        if (d[k]) el.setAttribute("placeholder", d[k]);
+      });
+      document.querySelectorAll(".refine-chip").forEach((ch) => {
+        const lbl = lang === "en" ? ch.dataset.labelEn : ch.dataset.labelEs;
+        if (lbl) ch.textContent = lbl;
       });
       document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
       updateAuthUI();
@@ -646,6 +759,7 @@
       dl.href = mediaUrl(gen.output_url);
       dl.download = `idol-studio-${gen.id}.jpg`;
       document.getElementById("resultActions").style.display = "flex";
+      document.getElementById("refineBox").style.display = "grid";
       document.getElementById("copySheet").style.display = "block";
       document.getElementById("sheetName").textContent = gen.product_name || "";
       document.getElementById("sheetDesc").textContent = gen.description || "";
@@ -712,6 +826,8 @@
       btn.disabled = true;
       document.getElementById("stageEmpty").style.display = "none";
       document.getElementById("stageImg").style.display = "none";
+      document.getElementById("stageLoading").querySelector("strong").textContent = I18N[lang].loading_t;
+      document.getElementById("stageLoading").querySelector("span").textContent = I18N[lang].loading_s;
       document.getElementById("stageLoading").style.display = "block";
       try {
         const res = await fetch("/api/idol-studio/generate", {
@@ -722,7 +838,8 @@
             preset_id: selectedPreset,
             aspect_ratio: selectedRatio,
             language: copyLang,
-            model_vibe: selectedModel
+            model_vibe: selectedModel,
+            custom_prompt: (document.getElementById("customPromptInput")?.value || "").trim()
           })
         });
         const data = await res.json();
@@ -746,6 +863,195 @@
         alertBox.className = "alert-box error";
       } finally {
         btn.disabled = false;
+      }
+    });
+
+    // Quick suggestion chips for post-generation refinement
+    document.querySelectorAll(".refine-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const input = document.getElementById("refineInput");
+        const val = lang === "en" ? chip.dataset.en : chip.dataset.es;
+        input.value = val || chip.textContent;
+        input.focus();
+      });
+    });
+
+    // Reusable Voice Dictation controller: MediaRecorder -> /api/idol-studio/transcribe, with SpeechRecognition fallback
+    function attachVoiceRecorder(btnId, textareaId, defaultI18nKey) {
+      const btn = document.getElementById(btnId);
+      const area = document.getElementById(textareaId);
+      if (!btn || !area) return;
+      let recorder = null;
+      let stream = null;
+      let chunks = [];
+      let timerId = null;
+      let startedAt = 0;
+
+      const resetBtn = () => {
+        clearInterval(timerId);
+        btn.classList.remove("recording");
+        btn.disabled = false;
+        btn.textContent = I18N[lang][defaultI18nKey];
+      };
+
+      const stopAndTranscribe = () => {
+        if (recorder && recorder.state === "recording") {
+          recorder.stop();
+        }
+      };
+
+      btn.addEventListener("click", async () => {
+        const alertBox = document.getElementById("studioAlert");
+        alertBox.className = "alert-box";
+
+        if (recorder && recorder.state === "recording") {
+          stopAndTranscribe();
+          return;
+        }
+
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== "undefined") {
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const candMimes = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
+            const mimeType = candMimes.find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
+            recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+            chunks = [];
+            recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+            recorder.onstop = async () => {
+              stream.getTracks().forEach((t) => t.stop());
+              clearInterval(timerId);
+              btn.classList.remove("recording");
+              btn.disabled = true;
+              btn.textContent = lang === "en" ? "Transcribing..." : "Transcribiendo...";
+              try {
+                const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+                const b64 = await new Promise((resolve, reject) => {
+                  const fr = new FileReader();
+                  fr.onload = () => resolve(fr.result);
+                  fr.onerror = reject;
+                  fr.readAsDataURL(blob);
+                });
+                const res = await fetch("/api/idol-studio/transcribe", {
+                  method: "POST",
+                  headers: authHeaders(),
+                  body: JSON.stringify({ audio_base64: b64, mime_type: blob.type || "audio/webm", language: lang })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.detail || "Error");
+                if (data.text) {
+                  area.value = area.value.trim() ? `${area.value.trim()} ${data.text}` : data.text;
+                  area.focus();
+                } else {
+                  alertBox.textContent = lang === "en" ? "No speech detected. Please try again." : "No detectamos voz clara. Intenta hablar más cerca del micrófono.";
+                  alertBox.className = "alert-box info";
+                }
+              } catch (e) {
+                alertBox.textContent = (e && e.message) || (lang === "en" ? "Could not transcribe audio." : "No pudimos transcribir el audio.");
+                alertBox.className = "alert-box error";
+              } finally {
+                resetBtn();
+              }
+            };
+            recorder.start();
+            startedAt = Date.now();
+            btn.classList.add("recording");
+            const tick = () => {
+              const s = Math.floor((Date.now() - startedAt) / 1000);
+              btn.textContent = `● 0:${String(s).padStart(2, "0")} · ${lang === "en" ? "Stop" : "Detener"}`;
+              if (s >= 45) stopAndTranscribe();
+            };
+            tick();
+            timerId = setInterval(tick, 500);
+            return;
+          } catch (err) {
+            if (stream) stream.getTracks().forEach((t) => t.stop());
+          }
+        }
+
+        // Browser SpeechRecognition fallback if microphone MediaRecorder is unavailable/blocked
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRec) {
+          const rec = new SpeechRec();
+          rec.lang = lang === "en" ? "en-US" : "es-ES";
+          rec.interimResults = false;
+          btn.classList.add("recording");
+          btn.textContent = lang === "en" ? "● Listening..." : "● Escuchando...";
+          rec.onresult = (ev) => {
+            const spoken = ev.results?.[0]?.[0]?.transcript || "";
+            if (spoken) area.value = area.value.trim() ? `${area.value.trim()} ${spoken}` : spoken;
+          };
+          rec.onerror = () => resetBtn();
+          rec.onend = () => resetBtn();
+          rec.start();
+          return;
+        }
+
+        alertBox.textContent = lang === "en"
+          ? "Allow microphone access in your browser to dictate prompts by voice."
+          : "Permite el acceso al micrófono en tu navegador para dictar instrucciones por voz.";
+        alertBox.className = "alert-box error";
+      });
+    }
+
+    attachVoiceRecorder("customMicBtn", "customPromptInput", "mic_btn");
+    attachVoiceRecorder("refineMicBtn", "refineInput", "mic_voice_btn");
+
+    // Iterative post-generation refine handler
+    document.getElementById("refineBtn").addEventListener("click", async () => {
+      const alertBox = document.getElementById("studioAlert");
+      alertBox.className = "alert-box";
+      if (!activeGen) return;
+      const instrEl = document.getElementById("refineInput");
+      const instruction = (instrEl.value || "").trim();
+      if (instruction.length < 3) {
+        alertBox.textContent = lang === "en"
+          ? "Type or dictate what change you want on this photo first."
+          : "Escribe o dicta primero qué ajuste quieres hacerle a esta foto.";
+        alertBox.className = "alert-box error";
+        instrEl.focus();
+        return;
+      }
+
+      const rBtn = document.getElementById("refineBtn");
+      rBtn.disabled = true;
+      document.getElementById("stageImg").style.display = "none";
+      document.getElementById("stageLoading").querySelector("strong").textContent = I18N[lang].loading_refine_t;
+      document.getElementById("stageLoading").querySelector("span").textContent = I18N[lang].loading_refine_s;
+      document.getElementById("stageLoading").style.display = "block";
+
+      try {
+        const res = await fetch("/api/idol-studio/refine", {
+          method: "POST",
+          headers: authHeaders(),
+          body: JSON.stringify({
+            parent_gen_id: activeGen.id,
+            instruction,
+            aspect_ratio: activeGen.aspect_ratio || selectedRatio,
+            language: copyLang
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          document.getElementById("stageLoading").style.display = "none";
+          document.getElementById("stageImg").style.display = "block";
+          alertBox.textContent = data.detail || "No pudimos aplicar el ajuste.";
+          alertBox.className = "alert-box error";
+          return;
+        }
+        if (typeof data.credits === "number" && currentUser) {
+          currentUser.credits = data.credits;
+          updateCreditBadge();
+        }
+        instrEl.value = "";
+        showGeneration(data.generation);
+        loadHistory();
+      } catch (err) {
+        document.getElementById("stageLoading").style.display = "none";
+        document.getElementById("stageImg").style.display = "block";
+        alertBox.textContent = "Error de red al aplicar el ajuste.";
+        alertBox.className = "alert-box error";
+      } finally {
+        rBtn.disabled = false;
       }
     });
 

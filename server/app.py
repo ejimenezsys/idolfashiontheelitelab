@@ -434,60 +434,12 @@ def _normalize_input_image(raw_b64: str) -> Tuple[bytes, str]:
         raise HTTPException(status_code=400, detail="No se pudo procesar la imagen. Usa JPG, PNG o WEBP válido.")
 
 
-def _gemini_generate_image_sync(
-    api_key: str,
-    input_jpg: bytes,
-    preset: Dict[str, Any],
-    aspect_ratio: str,
-    model_vibe: str,
-) -> Tuple[bytes, str]:
-    b64_img = base64.b64encode(input_jpg).decode("ascii")
-    ratio_hint = {
-        "4:5": "vertical 4:5 Instagram fashion portrait framing",
-        "9:16": "tall vertical 9:16 Reels/Stories fashion campaign framing",
-        "1:1": "balanced square 1:1 luxury catalog lookbook framing",
-    }.get(aspect_ratio, "vertical 4:5 Instagram fashion portrait framing")
-
-    if preset.get("is_product_only") or model_vibe == "product_only":
-        subject_instr = (
-            "Present THIS EXACT garment as a museum-grade haute couture editorial still-life / boutique flat-lay "
-            "composition with zero human model. Keep the exact garment silhouette, seams, buttons, embroidery, print, "
-            "color palette, and fabric drape from the reference image."
-        )
-    elif model_vibe == "editorial_man":
-        subject_instr = (
-            "Dress a poised high-fashion male runway model wearing THIS EXACT garment from the input photo, "
-            "fitted naturally on his tailored silhouette with complementary luxury trousers/footwear where needed. "
-            "Strictly preserve every exact garment detail, color, cut, texture, lapel, and print."
-        )
-    else:
-        subject_instr = (
-            "Dress a poised high-fashion editorial runway female model wearing THIS EXACT garment from the input photo, "
-            "styled effortlessly with tasteful minimalist luxury jewelry/footwear if exposed. "
-            "Strictly preserve the exact garment silhouette, color, fabric sheen, embroidery, neckline, seams, and print."
-        )
-
-    full_prompt = (
-        f"You are the Creative Director of IDOL José Haute Couture (New York & Miami).\n"
-        f"{subject_instr}\n"
-        f"{preset['prompt']}\n"
-        f"Composition: {ratio_hint}. Medium-format haute couture photography, natural skin texture, crisp fabric physics. "
-        f"Pure clean borderless photograph only: strictly NO text, NO typography, NO titles, NO magazine headers, "
-        f"NO watermarks, NO logos, NO lighting equipment visible inside the frame."
-    )
-
+def _gemini_call_image_models(api_key: str, parts: List[Dict[str, Any]]) -> Tuple[bytes, str]:
     last_err = "No se pudo generar la imagen."
     for model in _IMAGE_MODELS:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
         payload = {
-            "contents": [
-                {
-                    "parts": [
-                        {"inlineData": {"mimeType": "image/jpeg", "data": b64_img}},
-                        {"text": full_prompt},
-                    ]
-                }
-            ],
+            "contents": [{"parts": parts}],
             "generationConfig": {"responseModalities": ["TEXT", "IMAGE"]},
         }
         req = urllib.request.Request(
@@ -523,6 +475,135 @@ def _gemini_generate_image_sync(
         except Exception as e:
             last_err = f"{model}: {type(e).__name__}"
     raise RuntimeError(last_err)
+
+
+def _gemini_generate_image_sync(
+    api_key: str,
+    input_jpg: bytes,
+    preset: Dict[str, Any],
+    aspect_ratio: str,
+    model_vibe: str,
+    custom_prompt: str = "",
+) -> Tuple[bytes, str]:
+    b64_img = base64.b64encode(input_jpg).decode("ascii")
+    ratio_hint = {
+        "4:5": "vertical 4:5 Instagram fashion portrait framing",
+        "9:16": "tall vertical 9:16 Reels/Stories fashion campaign framing",
+        "1:1": "balanced square 1:1 luxury catalog lookbook framing",
+    }.get(aspect_ratio, "vertical 4:5 Instagram fashion portrait framing")
+
+    if preset.get("is_product_only") or model_vibe == "product_only":
+        subject_instr = (
+            "Present THIS EXACT garment as a museum-grade haute couture editorial still-life / boutique flat-lay "
+            "composition with zero human model. Keep the exact garment silhouette, seams, buttons, embroidery, print, "
+            "color palette, and fabric drape from the reference image."
+        )
+    elif model_vibe == "editorial_man":
+        subject_instr = (
+            "Dress a poised high-fashion male runway model wearing THIS EXACT garment from the input photo, "
+            "fitted naturally on his tailored silhouette with complementary luxury trousers/footwear where needed. "
+            "Strictly preserve every exact garment detail, color, cut, texture, lapel, and print."
+        )
+    else:
+        subject_instr = (
+            "Dress a poised high-fashion editorial runway female model wearing THIS EXACT garment from the input photo, "
+            "styled effortlessly with tasteful minimalist luxury jewelry/footwear if exposed. "
+            "Strictly preserve the exact garment silhouette, color, fabric sheen, embroidery, neckline, seams, and print."
+        )
+
+    custom_block = ""
+    if custom_prompt:
+        custom_block = (
+            f"\nSpecific Creative Director Request: {custom_prompt}. "
+            f"Apply this request faithfully while keeping the exact garment cut, fabric, and color from the reference image.\n"
+        )
+
+    full_prompt = (
+        f"You are the Creative Director of IDOL José Haute Couture (New York & Miami).\n"
+        f"{subject_instr}\n"
+        f"{preset['prompt']}"
+        f"{custom_block}\n"
+        f"Composition: {ratio_hint}. Medium-format haute couture photography, natural skin texture, crisp fabric physics. "
+        f"Pure clean borderless photograph only: strictly NO text, NO typography, NO titles, NO magazine headers, "
+        f"NO watermarks, NO logos, NO lighting equipment visible inside the frame."
+    )
+    return _gemini_call_image_models(
+        api_key,
+        [{"inlineData": {"mimeType": "image/jpeg", "data": b64_img}}, {"text": full_prompt}],
+    )
+
+
+def _gemini_refine_image_sync(
+    api_key: str,
+    original_garment_jpg: bytes,
+    current_editorial_jpg: bytes,
+    instruction: str,
+    aspect_ratio: str,
+) -> Tuple[bytes, str]:
+    ratio_hint = {
+        "4:5": "vertical 4:5 Instagram fashion portrait framing",
+        "9:16": "tall vertical 9:16 Reels/Stories fashion campaign framing",
+        "1:1": "balanced square 1:1 luxury catalog lookbook framing",
+    }.get(aspect_ratio, "vertical 4:5 Instagram fashion portrait framing")
+    b64_orig = base64.b64encode(original_garment_jpg).decode("ascii")
+    b64_curr = base64.b64encode(current_editorial_jpg).decode("ascii")
+    prompt = (
+        "Image 1 is the authentic original garment reference. Image 2 is the current editorial fashion photograph. "
+        f"Edit Image 2 strictly according to this specific instruction from the fashion designer: '{instruction}'. "
+        "Keep Image 1's exact garment silhouette, color, fabric texture, seams, and pattern completely faithful while "
+        f"executing the requested change cleanly on background, lighting, pose, hair, makeup, footwear, accessories, or framing ({ratio_hint}). "
+        "Pure clean borderless photograph only: strictly NO text, NO typography, NO watermarks, NO logos."
+    )
+    return _gemini_call_image_models(
+        api_key,
+        [
+            {"inlineData": {"mimeType": "image/jpeg", "data": b64_orig}},
+            {"inlineData": {"mimeType": "image/jpeg", "data": b64_curr}},
+            {"text": prompt},
+        ],
+    )
+
+
+def _gemini_transcribe_audio_sync(
+    api_key: str,
+    audio_bytes: bytes,
+    mime_type: str,
+    language: str,
+) -> str:
+    lang_hint = "Spanish or English" if language == "es" else "English or Spanish"
+    b64_audio = base64.b64encode(audio_bytes).decode("ascii")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{_TEXT_MODEL}:generateContent?key={api_key}"
+    payload = {
+        "contents": [
+            {
+                "parts": [
+                    {"inlineData": {"mimeType": mime_type, "data": b64_audio}},
+                    {
+                        "text": (
+                            f"Transcribe this short voice instruction from a fashion designer in {lang_hint}. "
+                            "Return ONLY the exact transcribed text cleanly punctuated, with zero quotes, "
+                            "zero commentary, and zero prefixes. If silent or unintelligible, return empty string."
+                        )
+                    },
+                ]
+            }
+        ],
+        "generationConfig": {"temperature": 0.1},
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=35) as resp:
+        body = json.loads(resp.read().decode("utf-8"))
+    txt = ""
+    for cand in body.get("candidates") or []:
+        for part in cand.get("content", {}).get("parts", []):
+            if part.get("text"):
+                txt += part["text"]
+    return txt.strip().strip('"').strip()
 
 
 def _gemini_generate_copy_sync(
@@ -849,6 +930,7 @@ async def studio_generate(request: Request):
     model_vibe = str(body.get("model_vibe") or "editorial_woman").strip()
     if model_vibe not in ("editorial_woman", "editorial_man", "product_only"):
         model_vibe = "editorial_woman"
+    custom_prompt = str(body.get("custom_prompt") or "").strip()[:600]
 
     raw_b64 = str(body.get("image_base64") or "")
     if not raw_b64:
@@ -878,6 +960,7 @@ async def studio_generate(request: Request):
             preset,
             aspect_ratio,
             model_vibe,
+            custom_prompt,
         )
         copy_fut = loop.run_in_executor(
             _EXECUTOR,
@@ -959,6 +1042,217 @@ async def studio_generate(request: Request):
             "styling_notes": copy_data["styling_notes"],
             "social_caption": copy_data["social_caption"],
             "hashtags": copy_data.get("hashtags", []),
+            "model_used": model_used,
+            "duration_ms": duration_ms,
+            "created_at": now,
+        },
+    }
+
+
+@app.post("/api/idol-studio/transcribe")
+async def studio_transcribe(request: Request):
+    user = _get_session_user(request)
+    if not user:
+        raise HTTPException(status_code=401, detail="Inicia sesión para dictar instrucciones.")
+    if _rate_limited(f"transcribe:{user['id']}", max_hits=20, window_sec=600):
+        raise HTTPException(status_code=429, detail="Demasiados dictados seguidos. Intenta en unos minutos.")
+
+    api_key = _cfg("GEMINI_API_KEY")
+    if not api_key:
+        raise HTTPException(status_code=503, detail="Motor IA en mantenimiento temporal.")
+
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+
+    raw_b64 = str(body.get("audio_base64") or "").strip()
+    if "," in raw_b64 and raw_b64.lower().startswith("data:"):
+        raw_b64 = raw_b64.split(",", 1)[1]
+    if not raw_b64:
+        raise HTTPException(status_code=400, detail="Audio vacío. Intenta grabar de nuevo.")
+    try:
+        audio_bytes = base64.b64decode(raw_b64, validate=True)
+    except Exception:
+        raise HTTPException(status_code=400, detail="Formato de audio inválido.")
+    if len(audio_bytes) == 0 or len(audio_bytes) > 6 * 1024 * 1024:
+        raise HTTPException(status_code=400, detail="El audio debe pesar menos de 6 MB.")
+
+    raw_mime = str(body.get("mime_type") or "audio/webm").split(";")[0].strip().lower()
+    allowed_audio = {
+        "audio/webm",
+        "audio/mp4",
+        "audio/m4a",
+        "audio/x-m4a",
+        "audio/ogg",
+        "audio/wav",
+        "audio/mpeg",
+        "audio/mp3",
+    }
+    if raw_mime not in allowed_audio:
+        raw_mime = "audio/webm"
+    if raw_mime in ("audio/m4a", "audio/x-m4a"):
+        raw_mime = "audio/mp4"
+    elif raw_mime == "audio/mp3":
+        raw_mime = "audio/mpeg"
+
+    language = "en" if str(body.get("language") or "es").strip().lower() == "en" else "es"
+    loop = asyncio.get_running_loop()
+    try:
+        text = await loop.run_in_executor(
+            _EXECUTOR,
+            _gemini_transcribe_audio_sync,
+            api_key,
+            audio_bytes,
+            raw_mime,
+            language,
+        )
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"No pudimos transcribir el audio ({type(e).__name__}).")
+    return {"ok": True, "text": text}
+
+
+@app.post("/api/idol-studio/refine")
+async def studio_refine(request: Request):
+    user = _get_session_user(request)
+    if not user:
+        raise HTTPException(status_code=401, detail="Inicia sesión para editar imágenes.")
+    if _rate_limited(f"gen:{user['id']}", max_hits=12, window_sec=600):
+        raise HTTPException(status_code=429, detail="Límite temporal de generaciones alcanzado. Espera unos minutos.")
+
+    api_key = _cfg("GEMINI_API_KEY")
+    if not api_key:
+        raise HTTPException(status_code=503, detail="Motor IA en mantenimiento temporal.")
+
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+
+    parent_id = str(body.get("parent_gen_id") or "").strip()
+    instruction = str(body.get("instruction") or "").strip()[:600]
+    if not parent_id:
+        raise HTTPException(status_code=400, detail="Falta la generación base a editar.")
+    if len(instruction) < 3:
+        raise HTTPException(status_code=400, detail="Escribe o dicta qué ajuste quieres hacerle a la foto.")
+
+    with _db_conn() as conn:
+        parent = conn.execute(
+            "SELECT * FROM studio_generations WHERE id = ? AND user_id = ?",
+            (parent_id, user["id"]),
+        ).fetchone()
+    if not parent:
+        raise HTTPException(status_code=404, detail="No encontramos esa campaña en tu cuenta.")
+    in_path = parent["input_path"]
+    prev_out_path = parent["output_path"]
+    if not in_path or not os.path.isfile(in_path) or not prev_out_path or not os.path.isfile(prev_out_path):
+        raise HTTPException(status_code=404, detail="Los archivos de referencia ya no están disponibles.")
+
+    with open(in_path, "rb") as fh1:
+        orig_garment_jpg = fh1.read()
+    with open(prev_out_path, "rb") as fh2:
+        curr_editorial_jpg = fh2.read()
+
+    aspect_ratio = str(body.get("aspect_ratio") or parent["aspect_ratio"] or "4:5").strip()
+    if aspect_ratio not in ("4:5", "9:16", "1:1"):
+        aspect_ratio = "4:5"
+    language = "en" if str(body.get("language") or parent["language"] or "es").strip().lower() == "en" else "es"
+
+    with _db_conn() as conn:
+        cur = conn.execute(
+            "UPDATE studio_users SET credits = credits - 1, updated_at = ? WHERE id = ? AND credits >= 1",
+            (int(time.time()), user["id"]),
+        )
+        conn.commit()
+        if cur.rowcount == 0:
+            raise HTTPException(
+                status_code=402,
+                detail="Sin créditos disponibles. Contáctanos por WhatsApp o elige un plan para continuar.",
+            )
+
+    t0 = time.time()
+    loop = asyncio.get_running_loop()
+    try:
+        out_bytes, model_used = await loop.run_in_executor(
+            _EXECUTOR,
+            _gemini_refine_image_sync,
+            api_key,
+            orig_garment_jpg,
+            curr_editorial_jpg,
+            instruction,
+            aspect_ratio,
+        )
+    except Exception as e:
+        with _db_conn() as conn:
+            conn.execute(
+                "UPDATE studio_users SET credits = credits + 1, updated_at = ? WHERE id = ?",
+                (int(time.time()), user["id"]),
+            )
+            conn.commit()
+        raise HTTPException(status_code=502, detail=f"No pudimos aplicar el ajuste ({str(e)[:140]}). Crédito reembolsado.")
+
+    gen_id = uuid.uuid4().hex[:16]
+    out_path = os.path.join(OUTPUTS_DIR, f"{gen_id}.jpg")
+    with open(out_path, "wb") as fh:
+        fh.write(out_bytes)
+
+    duration_ms = int((time.time() - t0) * 1000)
+    now = int(time.time())
+    preset = _PRESET_MAP.get(parent["preset_id"]) or STUDIO_PRESETS[0]
+    try:
+        tags = json.loads(parent["hashtags_json"] or "[]")
+    except Exception:
+        tags = []
+
+    with _db_conn() as conn:
+        conn.execute(
+            """
+            INSERT INTO studio_generations (
+                id, user_id, preset_id, aspect_ratio, language, model_vibe,
+                input_path, output_path, product_name, description, styling_notes,
+                social_caption, hashtags_json, model_used, duration_ms, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                gen_id,
+                user["id"],
+                parent["preset_id"],
+                aspect_ratio,
+                language,
+                parent["model_vibe"],
+                in_path,
+                out_path,
+                parent["product_name"],
+                parent["description"],
+                parent["styling_notes"],
+                parent["social_caption"],
+                parent["hashtags_json"],
+                model_used,
+                duration_ms,
+                now,
+            ),
+        )
+        row = conn.execute("SELECT credits FROM studio_users WHERE id = ?", (user["id"],)).fetchone()
+        conn.commit()
+    remaining = int(row["credits"]) if row else 0
+
+    return {
+        "ok": True,
+        "credits": remaining,
+        "generation": {
+            "id": gen_id,
+            "preset_id": parent["preset_id"],
+            "preset_name": preset["name_es"] if language == "es" else preset["name_en"],
+            "aspect_ratio": aspect_ratio,
+            "language": language,
+            "model_vibe": parent["model_vibe"],
+            "input_url": f"/api/idol-studio/media/{gen_id}/input",
+            "output_url": f"/api/idol-studio/media/{gen_id}/output",
+            "product_name": parent["product_name"],
+            "description": parent["description"],
+            "styling_notes": parent["styling_notes"],
+            "social_caption": parent["social_caption"],
+            "hashtags": tags,
             "model_used": model_used,
             "duration_ms": duration_ms,
             "created_at": now,
